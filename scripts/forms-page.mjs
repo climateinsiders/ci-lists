@@ -33,8 +33,8 @@ header,main,footer{max-width:960px;margin:0 auto;padding-left:20px;padding-right
 header{display:flex;align-items:center;justify-content:space-between;padding-top:24px;padding-bottom:20px}
 header img{height:38px;width:auto;display:block}
 header a,footer a{color:#1e1d30}
-header .back{font-size:14px}
-footer{font-size:13px;color:#6b6a7a;padding-top:24px;padding-bottom:40px;display:flex;gap:16px;flex-wrap:wrap}
+header .back{font-size:14px;display:inline-block;padding:12px 0}
+footer{font-size:13px;line-height:2.4;color:#6b6a7a;padding-top:24px;padding-bottom:40px;display:flex;gap:16px;flex-wrap:wrap}
 @media(max-width:680px){header,main,footer{padding-left:12px;padding-right:12px}header img{height:30px}}
 </style>
 </head>
