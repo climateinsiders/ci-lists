@@ -16,7 +16,7 @@
   var PAGES = { investor: 'https://lists.climateinsiders.com/join', founder: 'https://lists.climateinsiders.com/pitch', contact: 'https://lists.climateinsiders.com/contact' };
   var TERMS = 'https://www.climateinsiders.com/terms-of-service';
   var PRIVACY = 'https://www.climateinsiders.com/privacy-policy';
-  var MAX_DECK = 25 * 1024 * 1024;
+  var MAX_DECK = 100 * 1024 * 1024;
   var DECK_EXT = /\.(pdf|ppt|pptx|key|doc|docx)$/i;
   var FONT = 'https://cdn.prod.website-files.com/657b1ee1812a034008e87de8/';
 
@@ -34,9 +34,9 @@
 
   var FORMS = {
     investor: {
-      eyebrow: 'Investor community', title: 'Invest in climate <em>moonshots</em>',
-      sub: 'Tell us what you want to back. We will be in touch about upcoming opportunities.',
-      submit: 'Join the community',
+      eyebrow: 'Investors', title: 'Invest in climate <em>moonshots</em>',
+      sub: 'Tell us what you want to back. We read every signup and reach out personally when there is a fit.',
+      submit: 'Join the investor list',
       sections: [
         { h: 'About you', f: [FIRST, LAST, EMAIL, { n: 'phone', l: 'Phone', t: 'tel', ac: 'tel', opt: 1 }, { n: 'country', l: 'Country of residence', t: 'country' }] },
         { h: 'How you invest', f: [
@@ -51,8 +51,7 @@
       newsletter: 'Send me the weekly newsletter: climate funding signals and investor lists. Free, unsubscribe anytime.',
       consent: 'and to being contacted about investment opportunities.',
       risk: 'Investing in unlisted companies carries a high risk of losing all the money you invest. This form is not an offer or financial advice.',
-      done: ['You are on the list.', 'We have your details and will be in touch about upcoming opportunities.'],
-      cal: 'Book a 15 minute call'
+      done: ['You are on the list.', 'We read every investor signup and reach out personally when there is a fit.']
     },
     founder: {
       eyebrow: 'Founders', title: 'Pitch us your <em>moonshot</em>',
@@ -66,12 +65,12 @@
           { n: 'website', l: 'Website', t: 'url', req: 1, ph: 'yourcompany.com' },
           { n: 'linkedin', l: 'Company LinkedIn page', t: 'url', req: 1, ph: 'linkedin.com/company/...' },
           { n: 'sector', l: 'Sector', req: 1, ph: 'Green hydrogen, waste, carbon capture...' },
-          { n: 'stage', l: 'Current stage', t: 'select', req: 1, o: ['Pre-seed', 'Seed', 'Late seed', 'Bridge round', 'Series A', 'Other'] },
+          { n: 'stage', l: 'Current stage', t: 'select', req: 1, o: ['Pre-seed', 'Seed', 'Late seed', 'Bridge round', 'Series A', 'Series B', 'Series C', 'Growth', 'Other'] },
           { n: 'trl', l: 'Technology readiness level (TRL)', t: 'select', req: 1, o: ['1', '2', '3', '4', '5', '6', '7', '8', '9'], hint: '1 is basic research, 9 is proven in commercial use.' }
         ] },
         { h: 'The raise', f: [
-          { n: 'raising', l: 'Amount you are raising (USD)', t: 'money', req: 1, ph: '1.5m' },
-          { n: 'valuation', l: 'Current valuation (USD)', t: 'money', req: 1, ph: '8m', hint: 'Your best estimate. Not a hard filter.' },
+          { n: 'raising', l: 'Amount you are raising (USD)', t: 'money', req: 1, ph: '1,500,000', hint: 'The full amount in US dollars.' },
+          { n: 'valuation', l: 'Current valuation (USD)', t: 'money', req: 1, ph: '8,000,000', hint: 'The full amount in US dollars. Your best estimate, not a hard filter.' },
           { n: 'closing_date', l: 'Target closing date', t: 'date', opt: 1 },
           { n: 'investors', l: 'Investors already in, or likely to join', t: 'area', opt: 1, full: 1 }
         ] },
@@ -82,8 +81,7 @@
       ],
       newsletter: 'Send me the weekly newsletter: fundraising tactics and investor lists to help you raise faster. Free, unsubscribe anytime.',
       consent: 'and to being contacted about my pitch.',
-      done: ['Pitch received.', 'Your deck and details arrived. We will be in touch if there is a fit.'],
-      cal: 'Book your free assessment call'
+      done: ['Pitch received.', 'Your deck and details arrived. We will be in touch if there is a fit.']
     },
     contact: {
       eyebrow: 'Contact', title: 'Talk to <em>us</em>',
@@ -171,10 +169,10 @@
     } else if (t === 'area') {
       body = lab + '<textarea id="' + id + '" name="' + f.n + '" maxlength="4000"' + req + '></textarea>';
     } else if (t === 'file') {
-      body = '<span class="lab">' + esc(f.l) + '</span><label class="drop"><input id="' + id + '" type="file" name="' + f.n + '" accept=".pdf,.ppt,.pptx,.key,.doc,.docx"><b class="fname">Choose a file or drop it here</b><small>PDF, PowerPoint, Keynote or Word. Up to 25 MB.</small></label>';
+      body = '<span class="lab">' + esc(f.l) + '</span><label class="drop"><input id="' + id + '" type="file" name="' + f.n + '" accept=".pdf,.ppt,.pptx,.key,.doc,.docx"><b class="fname">Choose a file or drop it here</b><small>PDF, PowerPoint, Keynote or Word. Up to 100 MB.</small></label>';
     } else {
       var it = t === 'money' || t === 'url' ? 'text' : t;
-      var mode = t === 'money' ? ' inputmode="decimal"' : t === 'url' ? ' inputmode="url" autocapitalize="none" spellcheck="false"' : '';
+      var mode = t === 'money' ? ' inputmode="numeric" data-money' : t === 'url' ? ' inputmode="url" autocapitalize="none" spellcheck="false"' : '';
       body = lab + '<input id="' + id + '" type="' + it + '" name="' + f.n + '" maxlength="300"' + mode + (f.ac ? ' autocomplete="' + f.ac + '"' : '') + (f.ph ? ' placeholder="' + esc(f.ph) + '"' : '') + req + '>';
     }
     return head + body + hint + '<span class="err" hidden></span></div>';
@@ -194,10 +192,29 @@
       '<div class="bar"><button type="submit" class="btn">' + esc(F.submit) + '</button><div class="msg" role="status" aria-live="polite"></div></div></form></div>';
   }
 
+  // "1,500,000", "1500000", "1.5m", "$750k" -> number, or null. Mirrors money() in api/join.js.
+  function full(v) {
+    var m = String(v || '').toLowerCase().replace(/[$€£,\s]/g, '').match(/^(\d+(?:\.\d+)?)(k|m|mn|b|bn)?$/);
+    if (!m) return null;
+    return Math.round(Number(m[1]) * ({ k: 1e3, m: 1e6, mn: 1e6, b: 1e9, bn: 1e9 }[m[2]] || 1));
+  }
+
   function post(body) {
     return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'Something went wrong. Please try again.'); return j; }); },
         function () { throw new Error('Could not reach the server. Check your connection and try again.'); });
+  }
+
+  // Substack has no subscribe API and refuses server requests, but accepts the
+  // same post its own embed form makes from a visitor's browser. Substack then
+  // emails a one-click confirmation itself. Only runs when the visitor ticked
+  // the newsletter box. The reply is opaque, so the emails keep a fallback link.
+  function substack(email) {
+    try {
+      var body = new URLSearchParams({ email: email, source: 'embed', first_url: location.href, current_url: location.href, first_referrer: document.referrer || '', current_referrer: document.referrer || '' });
+      return fetch('https://climateinsiders.substack.com/api/v1/free', { method: 'POST', mode: 'no-cors', body: body, keepalive: true })
+        .then(function () { return true; }, function () { return false; });
+    } catch (e) { return Promise.resolve(false); }
   }
 
   function put(url, file, type, onProgress) {
@@ -239,9 +256,9 @@
         else if (f.req && (!v || (v.length === 0))) m = f.t === 'file' ? 'Please attach your deck.' : f.t === 'select' || f.t === 'country' || f.t === 'radio' ? 'Please choose one.' : 'This one is required.';
         else if (v && f.t === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(v)) m = 'Enter a valid email address.';
         else if (v && f.t === 'url' && !/^(https?:\/\/)?[^\s\/]+\.[^\s]{2,}$/i.test(v)) m = 'Enter a web address, for example yourcompany.com';
-        else if (v && f.t === 'money' && !/^\d+(\.\d+)?(k|m|mn|b|bn)?$/i.test(v.replace(/[$€£,\s]/g, ''))) m = 'Enter a number, for example 750000 or 1.5m';
+        else if (v && f.t === 'money' && full(v) === null) m = 'Enter the full amount in numbers, for example 1,500,000';
         else if (v && f.t === 'file' && !DECK_EXT.test(v.name)) m = 'Use PDF, PowerPoint, Keynote or Word.';
-        else if (v && f.t === 'file' && v.size > MAX_DECK) m = 'That file is over 25 MB. Export a smaller PDF.';
+        else if (v && f.t === 'file' && v.size > MAX_DECK) m = 'That file is over 100 MB. Export a smaller PDF.';
         fail(f.n, m); if (m && !first) first = b;
       });
       return first;
@@ -258,8 +275,10 @@
         var size = file && (file.size < 1048576 ? Math.max(1, Math.round(file.size / 1024)) + ' KB' : (file.size / 1048576).toFixed(1) + ' MB');
         b.querySelector('.fname').textContent = file ? file.name + ' (' + size + ')' : 'Choose a file or drop it here';
         uploaded = null;
-        if (file && file.size > MAX_DECK) fail('deck', 'That file is over 25 MB. Export a smaller PDF.');
+        if (file && file.size > MAX_DECK) fail('deck', 'That file is over 100 MB. Export a smaller PDF.');
       }
+      // Amounts are shown as full numbers: 1.5m or 1500000 becomes 1,500,000.
+      if (e.target.dataset && e.target.dataset.money !== undefined) { var n = full(e.target.value); if (n !== null) e.target.value = n.toLocaleString('en-US'); }
     });
     form.addEventListener('input', function (e) { var b = e.target.closest('[data-f]'); if (b && b.classList.contains('bad') && e.target.type !== 'file') fail(b.getAttribute('data-f'), ''); });
     var drop = form.querySelector('.drop');
@@ -289,7 +308,10 @@
         }));
       }
       step.then(function () { if (file) data.deck_path = uploaded; say('Sending'); return post(data); })
-        .then(function (r) { done(kind, panel, r, ctx); })
+        .then(function (r) {
+          var news = data.newsletter && !data.company_website ? substack(data.email) : Promise.resolve(false);
+          return news.then(function (sent) { r.substack = sent; done(kind, panel, r, ctx); });
+        })
         .catch(function (err) { busy = false; btn.disabled = false; say(err.message, true); });
     });
     conditions();
@@ -301,8 +323,9 @@
     var d = document.createElement('div'); d.className = 'done'; d.tabIndex = -1;
     d.innerHTML = '<div class="tick">&#10003;</div><h2 id="ci-' + kind + '-title">' + esc(F.done[0]) + '</h2><p>' + esc(F.done[1]) + '</p>' +
       (r.emailed === false ? '' : '<p>A confirmation is on its way to your inbox. If you do not see it, check promotions.</p>') +
-      (r.calendar ? '<div class="acts"><a class="btn" href="' + esc(r.calendar) + '" target="_blank" rel="noopener">' + esc(F.cal) + '</a></div>' : '') +
-      (r.next ? '<div class="news"><b>One more click for the newsletter.</b><br>Substack asks you to confirm it yourself. It is free. If it shows paid plans, you can skip them.<br><a class="btn alt" href="' + esc(r.next) + '" target="_blank" rel="noopener">Confirm my newsletter</a></div>' : '') +
+      (r.next ? (r.substack
+        ? '<div class="news"><b>Last step for the newsletter</b><br>Substack just emailed you a link to confirm your free subscription. One click and you are in.</div>'
+        : '<div class="news"><b>Last step for the newsletter</b><br>Your email is already filled in on Substack. One click and you are in.<br><a class="btn alt" href="' + esc(r.next) + '" target="_blank" rel="noopener">Subscribe on Substack</a></div>') : '') +
       (ctx.inline ? '<p style="margin-top:22px"><a href="https://www.climateinsiders.com/" style="color:#1e1d30">Back to climateinsiders.com</a></p>' : '<button type="button" class="link" data-close>Back to the site</button>');
     panel.appendChild(d); d.focus({ preventScroll: true });
     ctx.finished = true;

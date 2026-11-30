@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { json, env, isEmail } from './_lib.js';
-import { sequence, render, CAL_INVESTOR, CAL_FOUNDER } from './_forms-mail.js';
+import { sequence, render, CAL_INVESTOR, CAL_FOUNDER, button, shell, esc, INK, MUTED, PAGE } from './_forms-mail.js';
 
 // The single endpoint behind the website forms (investor, founder, contact).
 // One function on purpose, so adding forms does not add serverless functions.
@@ -14,8 +14,10 @@ import { sequence, render, CAL_INVESTOR, CAL_FOUNDER } from './_forms-mail.js';
 // an email to the owner carrying every answer, and the owner is told about
 // every submission either way.
 //
-// Substack has no subscribe API, so newsletter consent is recorded and the
-// person gets a button to confirm it themselves.
+// Substack has no subscribe API and blocks server requests. When the visitor
+// ticks the newsletter box, the popup script hands the email to Substack from
+// their own browser and Substack mails them a one-click confirmation; the
+// emails here keep a fallback link in case that hand-off was blocked.
 
 // Founder pitches have their own base: the workspace is on Airtable's free plan,
 // which caps each base at 1,000 rows and 1 GB of attachments.
@@ -28,7 +30,7 @@ const BUCKET = 'ci-pitch-decks';
 const SITE = 'https://lists.climateinsiders.com';
 const SUBSTACK = 'https://climateinsiders.substack.com/subscribe';
 const DECK_TYPES = { pdf: 'application/pdf', ppt: 'application/vnd.ms-powerpoint', pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', key: 'application/vnd.apple.keynote', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' };
-export const MAX_DECK = 25 * 1024 * 1024;
+export const MAX_DECK = 100 * 1024 * 1024; // the ci-pitch-decks bucket allows 100 MB (raised 30 Nov 2026)
 
 const ALLOWED_ORIGIN = /^https:\/\/([a-z0-9-]+\.)?climateinsiders\.com$|^https:\/\/ci-lists[a-z0-9-]*\.vercel\.app$/i;
 const LINKISH = /(https?:|www\.|\/|@|<|>|[a-z0-9-]+\.(com|net|org|io|ru|cn|xyz|top|info|co)\b)/i;
@@ -75,7 +77,7 @@ async function uploadTicket(b) {
   if (!DECK_TYPES[ext]) throw new Bad('Upload your deck as PDF, PowerPoint, Keynote or Word.');
   const size = Number(b.size);
   if (!Number.isFinite(size) || size <= 0) throw new Bad('That file looks empty.');
-  if (size > MAX_DECK) throw new Bad('That file is over 25 MB. Export a smaller PDF and try again.');
+  if (size > MAX_DECK) throw new Bad('That file is over 100 MB. Export a smaller PDF and try again.');
   const safe = raw.normalize('NFKD').replace(/[^\w.\- ]+/g, '').replace(/\s+/g, '_').slice(-90) || `deck.${ext}`;
   const path = `web/${randomUUID()}/${safe}`;
   const out = await storage(`/object/upload/sign/${BUCKET}/${path}`, {});
@@ -166,7 +168,10 @@ async function airtableCreate({ base, id }, fields) {
       method: 'POST', headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({ records: [{ fields: payload }], typecast: true }),
     });
-    if (res.ok) return { dropped: Object.keys(fields).filter((k) => !(k in payload)) };
+    if (res.ok) {
+      const out = await res.json().catch(() => ({}));
+      return { dropped: Object.keys(fields).filter((k) => !(k in payload)), id: out.records?.[0]?.id || '' };
+    }
     const body = await res.text();
     const miss = body.match(/Unknown field name:\s*\\?"([^"\\]+)/i);
     if (res.status === 422 && miss && miss[1] in payload) { delete payload[miss[1]]; continue; }
@@ -187,17 +192,89 @@ async function resend(message) {
   return res.json();
 }
 
-async function tellOwner(kind, d, saved, reason) {
-  const lines = Object.entries(d.fields).filter(([k, v]) => k !== 'Pitch deck' && k !== 'Deck link' && v !== '' && !(Array.isArray(v) && !v.length))
-    .map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(', ') : v}`);
+// The owner's notification: readable on a phone, key facts first, one answer
+// per row, and the two actions that matter (invite to a call, open the row).
+// Hitting reply writes to the person who signed up.
+const FREE_MAIL = /^(gmail|googlemail|yahoo|ymail|hotmail|outlook|live|msn|icloud|me|mac|aol|proton|protonmail|pm|gmx|web|mail|yandex|zoho|hey|fastmail|tutanota|orange|free|libero|t-online)\./i;
+const LABELS = {
+  'How much capital do you want to commit?': 'Ticket per year', 'Other amount': 'Amount (other)',
+  'What would be your ideal investing format?': 'Format', 'Main motivation to invest in Climate Tech Startup': 'Motivation',
+  'Investment targets': 'Sectors', 'Open to secondaries': 'Open to secondaries', 'Newsletter consent': 'Wants the newsletter',
+  'GDPR consent': 'Accepted terms', 'Agreed to terms': 'Accepted terms', 'Valuation (USD)': 'Valuation', 'Raising (USD)': 'Raising',
+  'Wants pitch coaching': 'Wants pitch coaching', 'Other investors': 'Other investors', 'LinkedIn page': 'LinkedIn',
+};
+const LATE = new Set(['Series A', 'Series B', 'Series C', 'Growth']);
+const SEEDISH = new Set(['Seed', 'Late seed', 'Bridge round']);
+const HIDE = new Set(['First Name', 'Last Name', 'Name', 'Email', 'Phone', 'WhatsApp', 'Pitch deck', 'Deck link', 'Deck storage path', 'Submitted at', 'Source', 'GDPR consent', 'Agreed to terms']);
+const day = (v) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v); return m ? new Date(Date.UTC(+m[1], m[2] - 1, +m[3])).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : v; };
+const usd = (n) => `$${Number(n).toLocaleString('en-US')}`;
+const when = (iso) => { try { return `${new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Lisbon', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(iso))} Lisbon time`; } catch { return iso; } };
+function show(k, v) {
+  if (typeof v === 'boolean') return v ? 'Yes' : 'No';
+  if (Array.isArray(v)) return v.join(', ');
+  if (k === 'Valuation (USD)' || k === 'Raising (USD)') return usd(v);
+  if (k === 'Closing date') return day(v);
+  return String(v);
+}
+
+export function ownerMail(kind, d, saved, reason, recordId) {
+  const f = d.fields, t = TABLES[kind];
+  const airtable = `https://airtable.com/${t.base}/${t.id}${recordId ? `/${recordId}` : ''}`;
+  const first = d.firstName;
+  const domain = d.email.split('@')[1] || '';
+  const org = domain && !FREE_MAIL.test(domain) ? domain : '';
+  const ticket = f['How much capital do you want to commit?'] === 'Other' ? (f['Other amount'] || 'Other') : f['How much capital do you want to commit?'];
+  // [label, value, source fields shown here instead of under the answers]
+  const facts = (kind === 'investor' ? [['Ticket per year', ticket, ['How much capital do you want to commit?', 'Other amount']], ['Format', String(f['What would be your ideal investing format?'] || '').split(':')[0], ['What would be your ideal investing format?']], ['Country', f.Country, ['Country']]]
+    : kind === 'founder' ? [['Raising', f['Raising (USD)'] && usd(f['Raising (USD)']), ['Raising (USD)']], ['Valuation', f['Valuation (USD)'] && usd(f['Valuation (USD)']), ['Valuation (USD)']], ['Stage', f.Stage, ['Stage']], ['TRL', f.TRL && `${f.TRL} of 9`, ['TRL']]]
+      : [['Category', f.Category, ['Category']], ['Location', f.Location, ['Location']]]).filter(([, v]) => v);
+  const shown = new Set(facts.flatMap(([, , keys]) => keys).filter((k) => !(kind === 'investor' && k === 'What would be your ideal investing format?')));
+  // Priority pitch: Series A and later, or a seed round of $2M or more.
+  const raising = Number(f['Raising (USD)']) || 0;
+  const priority = kind === 'founder' && (LATE.has(f.Stage) || (SEEDISH.has(f.Stage) && raising >= 2e6));
+  const heading = kind === 'investor' ? 'New investor signup' : kind === 'founder' ? (priority ? 'Priority pitch' : 'New founder pitch') : 'New contact message';
+  const subject = `${saved ? '' : 'Add to Airtable: '}${kind === 'investor' ? `New investor: ${d.who}${ticket ? `, ${ticket}` : ''}`
+    : kind === 'founder' ? `${priority ? 'Priority pitch' : 'New pitch'}: ${d.who}, ${f.Stage}${raising ? `, raising ${usd(raising)}` : ''}`
+      : `New message: ${d.who}${f.Category ? ` (${f.Category})` : ''}`}`;
+  const cal = kind === 'founder' ? CAL_FOUNDER : CAL_INVESTOR;
+  const invite = kind === 'contact' ? '' : `mailto:${d.email}?subject=${encodeURIComponent(kind === 'founder' ? `Your pitch: ${d.startup}` : 'Climate Insiders: a quick call?')}&body=${encodeURIComponent(kind === 'founder'
+    ? `Hi ${first},\n\nThanks for sending us the deck for ${d.startup}. I would like to learn more about your round and whether we can help you raise it. Do you have 15 minutes? Pick any time that suits you here: ${cal}\n\nBest,\nYoann`
+    : `Hi ${first},\n\nThanks for joining the Climate Insiders investor list. I would like to learn more about what you invest in. Do you have 15 minutes? Pick any time that suits you here: ${cal}\n\nBest,\nYoann`)}`;
+  const rows = Object.entries(f).filter(([k, v]) => !HIDE.has(k) && !shown.has(k) && v !== '' && v !== undefined && !(Array.isArray(v) && !v.length));
+  // Two key facts per row: four in a row is too wide for a phone.
+  const tile = ([k, v]) => `<td width="50%" valign="top" bgcolor="${PAGE}" style="background:${PAGE};border-radius:12px;padding:12px 14px;border:4px solid #ffffff"><span style="display:block;font-size:12px;color:${MUTED}">${esc(k)}</span><span style="display:block;margin-top:3px;font-size:17px;line-height:1.3;font-weight:700;color:${INK}">${esc(v)}</span></td>`;
+  const pairs = []; for (let i = 0; i < facts.length; i += 2) pairs.push(facts.slice(i, i + 2));
+  const link = (k, v) => /^https?:\/\//.test(String(v)) ? `<a href="${esc(v)}" target="_blank" style="color:${INK}">${esc(String(v).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>` : esc(show(k, v));
+
+  const html = shell(`
+${saved ? '' : `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px"><tr><td bgcolor="#fdecea" style="background:#fdecea;border-radius:12px;padding:14px 16px;color:#8a1c12;font-size:14px;line-height:1.5"><b>Not saved to Airtable.</b> Add it by hand. Nothing is lost: every answer is below.<br>Cause: ${esc(reason)}</td></tr></table>`}
+${priority ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 20px"><tr><td bgcolor="#fff1e0" style="background:#fff1e0;border-radius:12px;padding:14px 16px;color:${INK};font-size:14px;line-height:1.5"><b>Priority pitch:</b> ${esc(f.Stage)}${raising ? `, raising ${esc(usd(raising))}` : ''}. Worth offering a call?</td></tr></table>` : ''}
+<p style="margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:${MUTED}">${heading}</p>
+<p style="margin:0;font-size:24px;line-height:1.25;font-weight:700;color:${INK}">${esc(d.who)}</p>
+<p style="margin:6px 0 0;font-size:15px;line-height:1.6;color:${INK};word-break:break-word"><a href="mailto:${esc(d.email)}" style="color:${INK}">${esc(d.email)}</a>${org ? ` · <a href="https://${esc(org)}" target="_blank" style="color:${INK}">${esc(org)}</a>` : ''}${f.Phone || f.WhatsApp ? ` · ${esc(f.Phone || f.WhatsApp)}` : ''}</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:20px -4px 4px;table-layout:fixed">${pairs.map((r) => `<tr>${r.map(tile).join('')}${r.length < 2 ? '<td width="50%" style="border:4px solid #ffffff"></td>' : ''}</tr>`).join('')}</table>
+${invite ? button(`Invite ${first} to a call`, invite) : ''}
+<p style="margin:${invite ? '4px' : '18px'} 0 0;font-size:14px;color:${MUTED}">Or just hit reply: it goes to ${esc(first)}. <a href="${esc(airtable)}" target="_blank" style="color:${MUTED}">Open in Airtable</a>${d.deck ? ` · <a href="${esc(d.deck.url)}" target="_blank" style="color:${MUTED}">Download the deck</a> (private link, do not forward)` : ''}</p>
+<p style="margin:30px 0 4px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:${MUTED}">Their answers</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${rows.map(([k, v]) => `<tr><td style="padding:13px 0;border-top:1px solid #ececf0"><span style="display:block;font-size:13px;color:${MUTED}">${esc(LABELS[k] || k)}</span><span style="display:block;margin-top:3px;font-size:16px;line-height:1.5;color:${INK};white-space:pre-line;word-break:break-word">${link(k, v)}</span></td></tr>`).join('')}</table>
+<p style="margin:22px 0 0;font-size:13px;line-height:1.5;color:${MUTED}">Submitted ${esc(when(f['Submitted at']))} from ${esc(f.Source || 'the website')}.</p>`, `${heading}: ${d.who}`);
+
+  const text = [
+    saved ? '' : `NOT SAVED TO AIRTABLE. Add it by hand. Cause: ${reason}\n`,
+    heading.toUpperCase(), d.who, d.email + (org ? ` (${org})` : ''), '',
+    ...facts.map(([k, v]) => `${k}: ${v}`), '',
+    ...(invite ? [`Invite to a call: reply with your Calendly link, ${cal}`, ''] : []),
+    `Open in Airtable: ${airtable}`, ...(d.deck ? [`Deck (private link, do not forward): ${d.deck.url}`] : []), '',
+    'ALL ANSWERS', '', ...rows.flatMap(([k, v]) => [`${LABELS[k] || k}`, `${show(k, v)}`, '']),
+    `Submitted ${when(f['Submitted at'])} from ${f.Source || 'the website'}.`,
+  ].filter((l, i) => l !== '' || i > 0).join('\n');
+  return { subject, html, text };
+}
+
+async function tellOwner(kind, d, saved, reason, recordId) {
   await resend({
     to: [env('LEAD_FALLBACK_EMAIL', 'yoann@climateinsiders.com')], reply_to: d.email,
-    subject: saved ? `New ${TABLES[kind].label}: ${d.who}` : `New ${TABLES[kind].label} (add to Airtable): ${d.who}`,
-    text: [
-      saved ? `Saved in Airtable: https://airtable.com/${TABLES[kind].base}/${TABLES[kind].id}` : 'This could NOT be written to Airtable. Nothing is lost: add it by hand and fix the cause below.',
-      '', ...(d.deck ? [`Pitch deck (private link, do not forward): ${d.deck.url}`, ''] : []), ...lines,
-      ...(saved ? [] : ['', `Cause: ${reason}`]),
-    ].join('\n'),
+    ...ownerMail(kind, d, saved, reason, recordId),
     tags: [{ name: 'type', value: `${kind}-owner` }],
   });
 }
@@ -219,7 +296,7 @@ async function sendSequence(kind, d, newsletterUrl, followups = env('CI_FOLLOWUP
     }
   }
   const stopUrl = later.length ? `${SITE}/api/join?stop=${later.join('.')}` : '';
-  await resend({ to: [d.email], ...render(first, { newsletterUrl, stopUrl }), tags: [{ name: 'type', value: `${kind}-welcome` }],
+  await resend({ to: [d.email], ...render(first, { newsletter: d.newsletter ? 'sent' : null, newsletterUrl, stopUrl }), tags: [{ name: 'type', value: `${kind}-welcome` }],
     ...(stopUrl ? { headers: { 'List-Unsubscribe': `<${stopUrl}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } } : {}) });
 }
 
@@ -241,14 +318,33 @@ async function stop(req, res, ids) {
 }
 
 // Read-only: every email in a series, exactly as it renders, for review.
+// ?preview=investor | founder | owner (the notification, with sample answers).
+const SAMPLE = {
+  investor: { email: 'alex@examplecapital.com', firstName: 'Alex', who: 'Alex Example', newsletter: true, fields: {
+    'First Name': 'Alex', 'Last Name': 'Example', Email: 'alex@examplecapital.com', Country: 'Portugal', 'How much capital do you want to commit?': '€100,000+',
+    'What would be your ideal investing format?': 'Hands-on: Pick your deals a-la-carte', 'Main motivation to invest in Climate Tech Startup': ['Financial returns'],
+    'Investment targets': ['Energy & Renewables', 'Carbon Removal', 'Water'], 'Open to secondaries': 'No', 'Newsletter consent': true, 'GDPR consent': true,
+    Source: 'climateinsiders.com/join-the-community', 'Submitted at': '2026-11-30T15:57:26.615Z' } },
+  founder: { email: 'sam@examplestartup.com', firstName: 'Sam', startup: 'Example Startup', who: 'Example Startup (Sam Example)', newsletter: false, coaching: true,
+    deck: { url: 'https://example.com/deck.pdf' }, fields: {
+    Startup: 'Example Startup', 'First Name': 'Sam', 'Last Name': 'Example', Email: 'sam@examplestartup.com', Country: 'Germany', 'LinkedIn page': 'https://www.linkedin.com/company/example',
+    Website: 'https://examplestartup.com/', Sector: 'Green hydrogen', Stage: 'Series A', TRL: 7, 'Valuation (USD)': 24000000, 'Raising (USD)': 6000000,
+    'Other investors': 'Example Ventures (lead)\nTwo angels', 'Closing date': '2027-03-31', 'Wants pitch coaching': 'Yes', 'Agreed to terms': true, 'Newsletter consent': false,
+    Source: 'climateinsiders.com/getting-financed', 'Submitted at': '2026-11-30T16:20:00.000Z' } },
+};
 function preview(res, kind) {
-  const k = kind === 'founder' ? 'founder' : 'investor';
-  const blocks = sequence(k, { firstName: 'Alex', startup: 'Example Startup', coaching: true })
-    .map((m) => `<h2 style="font:600 15px -apple-system,Arial,sans-serif;max-width:560px;margin:34px auto 8px;padding:0 14px">Day ${m.day}${m.day ? ' (follow-up)' : ' (sent at once)'}: ${m.subject}</h2>${render(m, m.day === 0 ? { newsletterUrl: SUBSTACK } : { stopUrl: `${SITE}/api/join?stop=` }).html}`).join('');
+  let blocks;
+  if (kind === 'owner') {
+    blocks = ['investor', 'founder'].map((k) => { const m = ownerMail(k, SAMPLE[k], true, '', 'recEXAMPLE'); return `<h2 style="font:600 15px -apple-system,Arial,sans-serif;max-width:560px;margin:34px auto 8px;padding:0 14px">Notification to you: ${esc(m.subject)}</h2>${m.html}`; }).join('');
+  } else {
+    const k = kind === 'founder' ? 'founder' : 'investor';
+    blocks = sequence(k, { firstName: k === 'founder' ? 'Sam' : 'Alex', startup: 'Example Startup', coaching: true })
+      .map((m) => `<h2 style="font:600 15px -apple-system,Arial,sans-serif;max-width:560px;margin:34px auto 8px;padding:0 14px">Day ${m.day}${m.day ? ' (follow-up)' : ' (sent at once)'}: ${esc(m.subject)}</h2>${render(m, m.day === 0 ? { newsletter: 'sent', newsletterUrl: SUBSTACK } : { stopUrl: `${SITE}/api/join?stop=` }).html}`).join('');
+  }
   res.statusCode = 200;
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('X-Robots-Tag', 'noindex');
-  res.end(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Email preview: ${k}</title><body style="margin:0;background:#fff;color:#1e1d30;padding-bottom:40px"><p style="font:14px -apple-system,Arial,sans-serif;text-align:center;padding:18px">Preview of the ${k} emails. <a href="?preview=investor">Investors</a> · <a href="?preview=founder">Founders</a>. Follow-ups are ${env('CI_FOLLOWUPS', 'off') === 'on' ? 'ON' : 'OFF'}.</p>${blocks}</body>`);
+  res.end(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Email preview</title><body style="margin:0;background:#fff;color:#1e1d30;padding-bottom:40px"><p style="font:14px -apple-system,Arial,sans-serif;text-align:center;padding:18px">Email preview. <a href="?preview=investor">Investors</a> · <a href="?preview=founder">Founders</a> · <a href="?preview=owner">Your notifications</a>. Follow-ups are ${env('CI_FOLLOWUPS', 'off') === 'on' ? 'ON' : 'OFF'}.</p>${blocks}</body>`);
 }
 
 export default async function handler(req, res) {
@@ -283,12 +379,13 @@ export default async function handler(req, res) {
     const d = await parse(kind, b);
 
     for (const k of Object.keys(d.fields)) { const v = d.fields[k]; if (v === '' || (Array.isArray(v) && !v.length)) delete d.fields[k]; }
-    let saved = true, reason = '';
+    let saved = true, reason = '', recordId = '';
     try {
-      const { dropped } = await airtableCreate(TABLES[kind], d.fields);
+      const { dropped, id } = await airtableCreate(TABLES[kind], d.fields);
+      recordId = id;
       if (dropped.length) console.warn('[join] missing columns, dropped:', dropped.join(', '));
     } catch (e) { saved = false; reason = e.message; console.error('[join] airtable write failed:', e.message); }
-    try { await tellOwner(kind, d, saved, reason); }
+    try { await tellOwner(kind, d, saved, reason, recordId); }
     catch (e) {
       console.error('[join] owner email failed:', e.message);
       if (!saved) throw e; // neither home took it: the visitor must know
@@ -299,7 +396,8 @@ export default async function handler(req, res) {
     try { await sendSequence(kind, d, next); emailed = true; }
     catch (e) { console.error('[join] confirmation email failed:', e.message); }
 
-    const calendar = kind === 'investor' ? CAL_INVESTOR : kind === 'founder' && d.coaching ? CAL_FOUNDER : null;
+    // No self-booking links: the owner decides who gets a call.
+    const calendar = null;
     return json(res, 200, { ok: true, saved: saved ? 'airtable' : 'email', emailed, next, calendar });
   } catch (err) {
     if (err instanceof Bad) return json(res, 400, { error: err.message });
