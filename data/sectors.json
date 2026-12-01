@@ -4380,11 +4380,428 @@
      }
     }
    ]
+  },
+  {
+   "slug": "impact-500",
+   "sector": "impact",
+   "kind": "sector",
+   "keyword": "IMPACT",
+   "name": "500 impact investors",
+   "short_name": "Impact",
+   "topic": "impact",
+   "tagline": "Funds and family offices that back impact-first startups, ranked by fit. A direct email on every row.",
+   "region_note": "Investors from 50 countries, best match first.",
+   "icon": "impact",
+   "price_cents": 13000,
+   "sort_order": 31,
+   "csv_filename": "climate-insiders-impact-500.csv",
+   "airtable_url": null,
+   "image_url": null,
+   "value_points": [
+    "The best 500 of the 675 impact investors in our database, ranked by fit.",
+    "460 verified emails. Every one of the 500 rows has an email, 432 have LinkedIn.",
+    "435 different firms, including 111 family offices.",
+    "50 countries, led by the United States, Australia and the United Kingdom.",
+    "What each fund backs on 255 rows, so you can check the fit before you write.",
+    "Wrong row? Reply, I fix it. Free, forever."
+   ],
+   "pool": 675,
+   "stats": {
+    "rows": 500,
+    "emails": 500,
+    "verified": 460,
+    "linkedin": 432,
+    "firms": 435,
+    "countries": 50,
+    "family_offices": 111
+   },
+   "sample": [
+    {
+     "name": "Amy Barker",
+     "title": "Director & Co-Founder",
+     "firm": "Virago Group",
+     "country": "Australia",
+     "region": null,
+     "city": "Darwin City",
+     "email": null,
+     "email_masked": "••••••@viragogroup.com.au",
+     "website": "https://www.viragogroup.com.au",
+     "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQHq3sgP899jsQ/profile-displayphoto-shrink_200_200/B56ZeW9BxaG0AY-/0/1750584271597?e=2147483647&v=beta&t=68EBCJBuSQI3dhmkxRjVx8fTMkmP3Ktx9rzUbemfOwA",
+     "logo_url": null,
+     "extra": {
+      "kind": "Seed VC",
+      "stage": "Seed · Series A"
+     }
+    },
+    {
+     "name": "Ed Fernandez",
+     "title": "Non Executive Director, Board Director, Chair Audit & Risk",
+     "firm": "Arowana",
+     "country": "Spain",
+     "region": null,
+     "city": "Madrid",
+     "email": null,
+     "email_masked": "••••••@arowanaco.com",
+     "website": "https://www.arowanaco.com",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/e0ee0b4b-60c7-4077-8876-92fd56af4355.jpg",
+     "logo_url": "https://www.arowanaco.com/wp-content/uploads/2021/10/Arowana-Logo-with-tra",
+     "extra": {
+      "kind": "Seed VC",
+      "stage": "Seed · Series A"
+     }
+    },
+    {
+     "name": "Michael Hui",
+     "title": "Managing Director (Australasia)",
+     "firm": "Arowana",
+     "country": "Australia",
+     "region": null,
+     "city": "North Sydney",
+     "email": null,
+     "email_masked": "••••••@arowanaco.com",
+     "website": "https://www.arowanaco.com",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/0a5bfe6f-cffa-465b-adda-97c526ce63da.jpg",
+     "logo_url": "https://arowanaco.com/wp-content/uploads/2019/06/Arowana-fish-1.png",
+     "extra": {
+      "kind": "Family Office",
+      "stage": "Seed · Series A"
+     }
+    },
+    {
+     "name": "Anthony Fox",
+     "title": "Partner",
+     "firm": "Zouk Capital LLP",
+     "country": "Singapore",
+     "region": null,
+     "city": null,
+     "email": null,
+     "email_masked": "••••••@zouk.com",
+     "website": "https://www.zouk.com",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/78cab041-8911-4c0f-bbcd-abb47912bc02.jpg",
+     "logo_url": "https://www.zouk.com/templates/zouk/images/zouk-logo.svg",
+     "extra": {
+      "kind": "Family Office",
+      "stage": "Seed · Series A"
+     }
+    },
+    {
+     "name": "Robert Lumley",
+     "title": "Director and Co-Founder",
+     "firm": "Insurtech Gateway",
+     "country": "United Kingdom",
+     "region": null,
+     "city": "Grimsby",
+     "email": null,
+     "email_masked": "••••••@insurtechgateway.com",
+     "website": "https://www.insurtechgateway.com",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/7b31b949-0382-4883-92ef-36316b537ade.jpg",
+     "logo_url": "https://www.insurtechgateway.com/wp-content/themes/insurtech/img/insurtech",
+     "extra": {
+      "kind": "Family Office",
+      "stage": "Seed · Series A"
+     }
+    },
+    {
+     "name": "Patrick Knodel",
+     "title": "Managing Director",
+     "firm": "INNOVATION for IMPACT GmbH",
+     "country": "Germany",
+     "region": null,
+     "city": "Hamburg",
+     "email": null,
+     "email_masked": "••••••@innovationforimpact.de",
+     "website": "https://www.innovationforimpact.de",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/4b31d95f-c2fd-470d-818b-710468384a0d.jpg",
+     "logo_url": "https://innovationforimpact.de/wp-content/themes/ifi-theme/theme/images/Innovation-for-Impact-link-preview.jpg",
+     "extra": {
+      "kind": "Family Office",
+      "stage": "Seed · Series A"
+     }
+    },
+    {
+     "name": "Stephen Jakter",
+     "title": null,
+     "firm": "Impacta VC",
+     "country": "Uruguay",
+     "region": null,
+     "city": null,
+     "email": null,
+     "email_masked": "••••••@impacta.vc",
+     "website": "impacta.vc",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/f922cf8c-fda5-4891-b912-79d71f1ce492.jpg",
+     "logo_url": null,
+     "extra": {
+      "kind": "Seed VC",
+      "check": "$100K to $5M",
+      "stage": "Seed · Pre-seed"
+     }
+    },
+    {
+     "name": "Von Leong",
+     "title": "Co-Founder",
+     "firm": "Purpose Venture Capital",
+     "country": "Singapore",
+     "region": null,
+     "city": null,
+     "email": null,
+     "email_masked": "••••••@purposeventurecapital.com",
+     "website": "https://www.purposeventurecapital.com",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/e0a4489a-7f38-42e9-a629-6d56625b4680.jpg",
+     "logo_url": null,
+     "extra": {
+      "kind": "Seed VC",
+      "stage": "Seed · Series A"
+     }
+    },
+    {
+     "name": "Dieter Wermuth",
+     "title": "Economist, Partner",
+     "firm": "Wermuth Asset Management GmbH",
+     "country": "Germany",
+     "region": null,
+     "city": "Berlin",
+     "email": null,
+     "email_masked": "••••••@wermutham.com",
+     "website": "https://www.wermutham.com",
+     "photo_url": "https://media.licdn.com/dms/image/v2/C4D03AQHDFMZ_0h1ADA/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1644441267463?e=2147483647&v=beta&t=wOtxsGkYLaJ0pW8Q758dnLG5guWlRmm-Kz1Bw1mlHcE",
+     "logo_url": "https://wermutham.com/wp-content/uploads/2018/01/wam-logo-2018-1.svg",
+     "extra": {
+      "kind": "Family Office",
+      "stage": "Seed · Series A"
+     }
+    },
+    {
+     "name": "Steve Howell",
+     "title": "Chief Executive Officer",
+     "firm": "HCAP Group",
+     "country": "Australia",
+     "region": null,
+     "city": "North Sydney",
+     "email": null,
+     "email_masked": "••••••@hcap.com.au",
+     "website": "https://www.hcap.com.au",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/cbcca233-ef0d-499a-b6c2-a9f6eab54905.jpg",
+     "logo_url": "https://test.hcap.com.au/wp-content/uploads/2021/02/hcap-logo-primary.svg",
+     "extra": {
+      "kind": "Family Office",
+      "stage": "Seed · Series A"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "angels-500",
+   "sector": "angels",
+   "kind": "sector",
+   "keyword": "ANGELS",
+   "name": "500 angel investors",
+   "short_name": "Angels",
+   "topic": "angel",
+   "tagline": "500 angels who write their own cheques, from operators to network members. A direct email on every row.",
+   "region_note": "Investors from 46 countries, best match first.",
+   "icon": "angels",
+   "price_cents": 13000,
+   "sort_order": 32,
+   "csv_filename": "climate-insiders-angels-500.csv",
+   "airtable_url": null,
+   "image_url": null,
+   "value_points": [
+    "500 of the 528 angels in our database: operators, founders and angel network members.",
+    "370 verified emails. Every one of the 500 rows has an email, 409 have LinkedIn.",
+    "Their company on every row, and the angel network they invest through when they have one.",
+    "46 countries, led by the United States, the United Kingdom and Germany.",
+    "Angels move fast and decide alone. One warm, specific note beats ten generic ones.",
+    "Wrong row? Reply, I fix it. Free, forever."
+   ],
+   "pool": 528,
+   "stats": {
+    "rows": 500,
+    "emails": 500,
+    "verified": 370,
+    "linkedin": 409,
+    "firms": 464,
+    "countries": 46,
+    "family_offices": 0
+   },
+   "sample": [
+    {
+     "name": "Chris Smith",
+     "title": "Managing Partner",
+     "firm": "Playfair Capital",
+     "country": "United Kingdom",
+     "region": null,
+     "city": "St Andrews",
+     "email": null,
+     "email_masked": "••••••@playfaircapital.com",
+     "website": "https://www.playfaircapital.com",
+     "photo_url": "https://media.licdn.com/dms/image/v2/D4E03AQHf1UT-JWZ-jQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1679945060330?e=2147483647&v=beta&t=uxLCjonf7mnTY2En1aUxKIpKovCM386aLFZFxVXcTmQ",
+     "logo_url": "https://www.playfaircapital.com/assets/images/logos/playfair-logo.svg",
+     "extra": {
+      "kind": "Angel",
+      "stage": "Seed · Series A"
+     }
+    },
+    {
+     "name": "Martin Muff",
+     "title": "Managing Partner",
+     "firm": "MHS Corporate Finance",
+     "country": "Denmark",
+     "region": null,
+     "city": "Koebenhavn K",
+     "email": null,
+     "email_masked": "••••••@mhscorporatefinance.dk",
+     "website": "https://www.mhscorporatefinance.dk",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/97e46ca9-f418-40d8-b040-e2571d8701a1.jpg",
+     "logo_url": "https://www.mhscorporatefinance.dk/images/system/logo.svg",
+     "extra": {
+      "kind": "Angel",
+      "stage": "Seed · Series A"
+     }
+    },
+    {
+     "name": "Hubert Anyzewski",
+     "title": null,
+     "firm": "Namuri",
+     "country": "Poland",
+     "region": null,
+     "city": "Warsaw",
+     "email": null,
+     "email_masked": "••••••@namuri.capital",
+     "website": "https://namuri.capital",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/b827489e-8277-4b0e-ab3e-a10c7ecee4a9.jpg",
+     "logo_url": null,
+     "extra": {
+      "kind": "Angel",
+      "stage": "Seed · Pre-seed"
+     }
+    },
+    {
+     "name": "Sven Sabas",
+     "title": null,
+     "firm": "Askdragonfly",
+     "country": "United Kingdom",
+     "region": null,
+     "city": "London",
+     "email": null,
+     "email_masked": "••••••@askdragonfly.com",
+     "website": "https://askdragonfly.com",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/b80a374f-cb6c-493e-92a9-d6499fdd6718.jpg",
+     "logo_url": null,
+     "extra": {
+      "kind": "Angel",
+      "stage": "Seed · Series A"
+     }
+    },
+    {
+     "name": "Karina Univer",
+     "title": null,
+     "firm": "Specialist VC",
+     "country": "Estonia",
+     "region": null,
+     "city": null,
+     "email": null,
+     "email_masked": "••••••@specialist.vc",
+     "website": "http://www.specialist.vc",
+     "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQEd9LdnmZqkDA/profile-displayphoto-shrink_200_200/B4DZbYQPkLIAAY-/0/1747384859406?e=2147483647&v=beta&t=kWDymQah_AuxEpqDyqn381r6_7lELm0X0oJEWlRarDc",
+     "logo_url": null,
+     "extra": {
+      "kind": "Angel",
+      "check": "$250K to $3M",
+      "stage": "Seed · Series A · Pre-seed"
+     }
+    },
+    {
+     "name": "Bonnie Kraus",
+     "title": null,
+     "firm": "Crane Venture Partners",
+     "country": "United Kingdom",
+     "region": null,
+     "city": null,
+     "email": null,
+     "email_masked": "••••••@crane.vc",
+     "website": "http://www.crane.vc",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/88889c8e-8537-4de8-ac6a-6b6d9aef3635.jpg",
+     "logo_url": null,
+     "extra": {
+      "kind": "Angel",
+      "check": "$750K to $3M",
+      "stage": "Series A · Seed"
+     }
+    },
+    {
+     "name": "Jens Quadbeck",
+     "title": "GP & Managing Partner DACH",
+     "firm": "Inovexus",
+     "country": "Germany",
+     "region": null,
+     "city": "Lauenburg",
+     "email": null,
+     "email_masked": "••••••@inovexus.com",
+     "website": "https://www.inovexus.com",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/40ccbd44-839e-4201-a730-1ad67f923fe2.jpg",
+     "logo_url": "https://inovexus.com/wp-content/uploads/2024/10/Logo_Inovexus_blanc.svg",
+     "extra": {
+      "kind": "Angel",
+      "stage": "Seed · Series A"
+     }
+    },
+    {
+     "name": "Tiina Laisi-Puheloinen",
+     "title": "Chief Executive Officer",
+     "firm": "Finnish Business Angels Network (FiBAN)",
+     "country": "Finland",
+     "region": null,
+     "city": "Helsinki",
+     "email": null,
+     "email_masked": "••••••@fiban.org",
+     "website": "https://www.fiban.org",
+     "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQEnnPb4qz4UMQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1713180411378?e=2147483647&v=beta&t=uO5virwS4Yx0htLI1aZmQf2UgSD3yD0gNMprp8DJvgY",
+     "logo_url": null,
+     "extra": {
+      "kind": "Angel",
+      "stage": "Seed · Series A"
+     }
+    },
+    {
+     "name": "Jag Singh",
+     "title": null,
+     "firm": "Angel Invest",
+     "country": "United Kingdom",
+     "region": null,
+     "city": "London",
+     "email": null,
+     "email_masked": "••••••@angelinvest.ventures",
+     "website": "http://www.angelinvest.ventures",
+     "photo_url": "https://media.licdn.com/dms/image/v2/D4E03AQHF5iNu-Ej76Q/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1726179727452?e=2147483647&v=beta&t=9yvDO2xgyG0UgyXN2SBNqRORTnlBSn9_k3cj4PJuqwk",
+     "logo_url": null,
+     "extra": {
+      "kind": "Angel",
+      "check": "$100K",
+      "stage": "Series A · Seed · Pre-seed"
+     }
+    },
+    {
+     "name": "Bhargav Makwana",
+     "title": null,
+     "firm": "BizDateUp",
+     "country": "India",
+     "region": null,
+     "city": "Mumbai",
+     "email": null,
+     "email_masked": "••••••@bizdateup.com",
+     "website": "http://www.bizdateup.com",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/b72b14ff-d79f-4016-8d80-20df87deb75b.jpg",
+     "logo_url": null,
+     "extra": {
+      "kind": "Angel"
+     }
+    }
+   ]
   }
  ],
  "bundle": {
   "price_cents": 149000,
-  "unique_investors": 5113,
-  "rows": 9332
+  "unique_investors": 5986,
+  "rows": 10268
  }
 }

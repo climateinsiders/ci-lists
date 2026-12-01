@@ -414,7 +414,7 @@ function sectorSheetDialog(list) {
   return `<dialog class="preview sheetdlg" id="sheet" aria-label="All ${n(list.stats.rows)} rows">
   <div class="pvhead"><span class="script">the full list</span><h2>${esc(poolNote(list))}${list.pool > list.stats.rows ? ` ${esc(list.short_name)} investors` : ' investors'}. The first ${FREE_ROWS} are free, in full. The rest unlock when you buy.</h2><button class="close" type="button" data-close aria-label="Close">×</button></div>
   <div class="grid-wrap"><table class="sheettbl"><thead><tr><th class="ix">#</th><th>Name</th><th>Firm</th><th>Country</th><th>Stage</th><th>Cheque size</th><th>Email</th><th>LinkedIn</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
-  <div class="pvfoot"><span>The first ${FREE_ROWS} are yours. The other ${n(Math.max(0, list.stats.rows - FREE_ROWS))} unlock when you buy, with stage, cheque size, a verified email and LinkedIn on every row.</span><button class="btn" data-buy="${esc(list.slug)}">Unlock all ${n(list.stats.rows)} for ${usd(list.price_cents)}</button></div>
+  <div class="pvfoot"><span>The first ${FREE_ROWS} are yours. The other ${n(Math.max(0, list.stats.rows - FREE_ROWS))} unlock when you buy, with ${(list.stats.verified || 0) >= list.stats.rows ? 'a verified email' : 'an email'} on every row and stage, cheque size and LinkedIn where we have them.</span><button class="btn" data-buy="${esc(list.slug)}">Unlock all ${n(list.stats.rows)} for ${usd(list.price_cents)}</button></div>
 </dialog>`;
 }
 
@@ -449,7 +449,7 @@ export function page(lists, featured) {
     ${featured ? crumbs(f) : ''}
     <div class="kick"><span class="script">${featured ? `you asked for ${esc(KICKER_NAME[f.slug] || f.short_name)}. here it is.` : 'hey, founders and fund managers'}</span></div>
     <div class="h1row">${LIST_FLAGS[f.slug] ? flagStack(LIST_FLAGS[f.slug], 'flags lg') : `<span class="flags lg" aria-hidden="true"><span class="fl iconfl">${ICONS[f.icon] || ICONS.globe}</span></span>`}<h1><span class="hl">${esc(f.name)}</span></h1></div>
-    ${isSector(f) && f.pool ? `<p class="sub">${esc(poolNote(f))} ${esc(f.topic)} investors in our database, ranked by how well they fit. Stage, cheque size and ${(f.stats.verified || 0) >= f.stats.rows ? 'a verified email' : 'an email'} on every row.</p>` : ''}
+    ${isSector(f) && f.pool ? `<p class="sub">${esc(poolNote(f))} ${esc(f.topic)} investors in our database, ranked by how well they fit, with ${(f.stats.verified || 0) >= f.stats.rows ? 'a verified email' : 'an email'} on every row.</p>` : ''}
   </div>
 </header>
 
@@ -745,7 +745,7 @@ function bundleBanner(kind) {
   const unique = sec ? SECTOR_BUNDLE.unique_investors : UNIQUE_INVESTORS;
   const href = sec ? '/all-sectors' : '/all';
   const facts = sec
-    ? [`${n(unique)} unique investors`, `${lists.length} sectors, ${n(lists.reduce((a, l) => a + (l.stats.rows || 0), 0))} rows`, 'Stage and cheque size on every row']
+    ? [`${n(unique)} unique investors`, `${lists.length} sectors, ${n(lists.reduce((a, l) => a + (l.stats.rows || 0), 0))} rows`, 'Stage and cheque size where we have them']
     : [`${n(unique)} unique investors`, `${lists.length} lists: 8 regions, LPs and climate VCs`, `${n(UNIQUE_EMAILS_PAGE)} direct emails`];
   return `<section class="bundle" aria-label="${sec ? 'All sector lists' : 'All region lists'}">
   <div class="bl"><span class="script">want them all?</span><h3>All ${lists.length} ${sec ? 'sector' : 'region'} lists</h3><ul>${facts.map((f) => `<li>${SMALL_ICONS.check}<span>${esc(f)}</span></li>`).join('')}</ul></div>
@@ -780,8 +780,8 @@ export function homePage() {
 </header>
 <section class="doors${STAGES.length ? ' three' : ''}">
   ${door({ href: '/regions', label: 'By region', big: `${GEO.length} lists`, text: 'Family offices, LPs and climate VCs in Europe, the US, the UK, DACH, the Nordics, APAC and LatAm.', stats: [`${n(geoRows)} named rows`, `${n(UNIQUE_INVESTORS)} unique investors`, `from ${usd(Math.min(...GEO.map((l) => l.price_cents)))} a list`], chips: flagStack(geoFlags, 'flags lg'), cta: 'Browse regions', bundle: `Or all ${GEO.length} for $${BUNDLE}` })}
-  ${SECTORS.length ? door({ href: '/sectors', label: 'By sector', big: `${SECTORS.length} lists`, text: `The funds that back AI, fintech, climate tech, real estate, defense and ${Math.max(0, SECTORS.length - 5)} more sectors. Ranked by fit.`, stats: [`${n(secRows)} investors`, 'Stage and cheque size on every row', `${usd(SECTORS[0].price_cents)} a list`], chips: `<span class="flags lg" aria-hidden="true">${['ai', 'fintech', 'climate', 'proptech', 'defense', 'health', 'cyber', 'energy'].map((k) => `<span class="fl iconfl">${ICONS[k]}</span>`).join('')}</span>`, cta: 'Browse sectors', bundle: `Or all ${SECTORS.length} for $${n(SECTOR_BUNDLE.price_cents / 100)}` }) : ''}
-  ${STAGES.length ? door({ href: '/stages', label: 'By stage', big: `${STAGES.length} lists`, text: 'Pre-seed angels and family offices, seed and Series A funds, up to the growth funds and institutions. Placed by the cheque they write.', stats: [`${n(STAGES.reduce((a, l) => a + (l.stats.rows || 0), 0))} investors`, 'Email and LinkedIn on every row', `${usd(STAGES[0].price_cents)} a list`], chips: `<span class="flags lg" aria-hidden="true">${['preseed', 'seed', 'series-a', 'series-b', 'growth'].map((k) => `<span class="fl iconfl">${ICONS[k] || ''}</span>`).join('')}</span>`, cta: 'Browse stages', bundle: 'Pick the round you are raising' }) : ''}
+  ${SECTORS.length ? door({ href: '/sectors', label: 'By sector', big: `${SECTORS.length} lists`, text: `The funds that back AI, fintech, climate tech, real estate, defense and ${Math.max(0, SECTORS.length - 5)} more sectors. Ranked by fit.`, stats: [`${n(secRows)} investors`, 'An email on every row', `${usd(SECTORS[0].price_cents)} a list`], chips: `<span class="flags lg" aria-hidden="true">${['ai', 'fintech', 'climate', 'proptech', 'defense', 'health', 'cyber', 'energy'].map((k) => `<span class="fl iconfl">${ICONS[k]}</span>`).join('')}</span>`, cta: 'Browse sectors', bundle: `Or all ${SECTORS.length} for $${n(SECTOR_BUNDLE.price_cents / 100)}` }) : ''}
+  ${STAGES.length ? door({ href: '/stages', label: 'By stage', big: `${STAGES.length} lists`, text: 'Pre-seed angels and family offices, seed and Series A funds, up to the growth funds and institutions. Placed by the cheque they write.', stats: [`${n(STAGES.reduce((a, l) => a + (l.stats.rows || 0), 0))} investors`, 'A verified email on every row', `${usd(STAGES[0].price_cents)} a list`], chips: `<span class="flags lg" aria-hidden="true">${['preseed', 'seed', 'series-a', 'series-b', 'growth'].map((k) => `<span class="fl iconfl">${ICONS[k] || ''}</span>`).join('')}</span>`, cta: 'Browse stages', bundle: 'Pick the round you are raising' }) : ''}
 </section>
 ${proofStrip()}`;
   return shell({
@@ -873,14 +873,14 @@ export function stagesPage() {
   <ul class="checks">
     <li>${SMALL_ICONS.check}<span>Named decision makers only: partners, principals, angels and family office heads. No analysts, no scouts.</span></li>
     <li>${SMALL_ICONS.check}<span>A few people per fund at most, so one firm never fills the list.</span></li>
-    <li>${SMALL_ICONS.check}<span>Email and LinkedIn on every row. Wrong row? Reply to the delivery email and I fix it, for free.</span></li>
+    <li>${SMALL_ICONS.check}<span>A verified email on every row, re-checked with Apollo on 1 December. Wrong row? Reply to the delivery email and I fix it, for free.</span></li>
     <li>${SMALL_ICONS.check}<span>Thesis, portfolio highlights and a line on how to approach each one, where we have them.</span></li>
   </ul>
 </section>
 ${proofStrip()}`;
   return shell({
     title: 'Investor lists by stage · Climate Insiders',
-    description: `${lists.length} investor lists by stage: pre-seed angels and family offices, seed, Series A, Series B and growth funds. Emails and LinkedIn on every row. ${usd(lists[0]?.price_cents || 13000)} each.`,
+    description: `${lists.length} investor lists by stage: pre-seed angels and family offices, seed, Series A, Series B and growth funds. A verified email on every row. ${usd(lists[0]?.price_cents || 13000)} each.`,
     canonical: `${SITE}/stages`,
     body,
     nav: 'stages',
@@ -897,7 +897,7 @@ export function sectorsPage() {
     ${brand()}
     <div class="kick"><span class="script">investors who back your sector</span></div>
     <div class="h1row"><h1>Investor lists <span class="hl">by sector</span></h1></div>
-    <p class="sub">${lists.length} lists, ${n(rows)} investors, ${usd(lists[0]?.price_cents || 13000)} each. Ranked by how well they fit, with stage, cheque size and a verified email on every row.</p>
+    <p class="sub">${lists.length} lists, ${n(rows)} investors, ${usd(lists[0]?.price_cents || 13000)} each. Ranked by how well they fit, with a direct email on every row.</p>
   </div>
 </header>
 <section class="tiles quad" aria-label="Sector lists">${lists.map(tile).join('')}</section>
@@ -905,7 +905,7 @@ ${bundleBanner('sectors')}
 ${proofStrip()}`;
   return shell({
     title: 'Investor lists by sector · Climate Insiders',
-    description: `${lists.length} investor lists by sector (AI, fintech, climate tech, real estate, defense and more). Ranked by fit, with stage, cheque size and verified emails. ${usd(lists[0]?.price_cents || 13000)} each.`,
+    description: `${lists.length} investor lists by sector (AI, fintech, climate tech, real estate, defense and more). Ranked by fit, with a direct email on every row. ${usd(lists[0]?.price_cents || 13000)} each.`,
     canonical: `${SITE}/sectors`,
     body,
     nav: 'sectors',
