@@ -53,3 +53,6 @@ active stage, impact or angel lists as region lists (they would join the $690 re
 1. Merge this PR; Vercel deploys main.
 2. `update paid_lists set active = true where slug in ('preseed-500','seed-500','series-a-500','series-b-500','growth-500','impact-500','angels-500');`
 3. Redeploy (or push any commit) so the build picks up the newly active lists.
+
+## Status
+Published 1 Dec 2026: the five stage lists, impact-500 and angels-500 are active in paid_lists.
