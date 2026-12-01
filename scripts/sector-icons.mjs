@@ -3,6 +3,21 @@ const wrap = (inner) =>
   `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
 
 export const SECTOR_ICONS = {
+  // impact: a heart held in an open hand
+  impact: wrap(`<path d="M8 44c6 0 10 2 14 6h14c3 0 4-4 1-5l-9-2"/><path d="M8 40v14"/><path d="M36 48l14-8c3-2 6 1 4 4l-14 12H22"/><path d="M38 30c-5-4-12-8-12-14 0-4 3-6 6-6 3 0 5 2 6 4 1-2 3-4 6-4 3 0 6 2 6 6 0 6-7 10-12 14z"/>`),
+  // angels: a person with a small pair of wings
+  angels: wrap(`<circle cx="32" cy="18" r="7"/><path d="M20 54c0-10 5-18 12-18s12 8 12 18"/><path d="M20 38c-8-2-12-8-12-14 6 0 10 3 13 8"/><path d="M44 38c8-2 12-8 12-14-6 0-10 3-13 8"/><path d="M26 8c2-3 10-3 12 0"/>`),
+  // ---- stage lists (data/stages.json): a plant that grows, then a rocket ----
+  // seed in the soil with one first shoot
+  preseed: wrap(`<path d="M8 50h48"/><ellipse cx="32" cy="50" rx="7" ry="4"/><path d="M32 46V34"/><path d="M32 36c0-6 5-10 11-10 0 6-5 10-11 10z"/>`),
+  // sprout with two leaves
+  seed: wrap(`<path d="M8 54h48"/><path d="M32 54V26"/><path d="M32 36c-10 0-16-6-16-14 9 0 16 5 16 14z"/><path d="M32 30c0-9 7-15 16-15 0 9-7 15-16 15z"/>`),
+  // young tree
+  'series-a': wrap(`<path d="M8 56h48"/><path d="M32 56V34"/><circle cx="32" cy="24" r="14"/><path d="M32 40l-7-6M32 44l7-6"/>`),
+  // full tree, two crowns
+  'series-b': wrap(`<path d="M6 56h52"/><path d="M32 56V36"/><path d="M32 8c11 0 18 8 18 17 0 8-7 13-18 13S14 33 14 25c0-9 7-17 18-17z"/><path d="M32 46l-8-6M32 50l8-7"/><path d="M50 56V44"/><circle cx="50" cy="38" r="7"/>`),
+  // rocket on a rising curve
+  growth: wrap(`<path d="M8 56c18 0 32-8 40-30"/><path d="M40 10c8-2 14-2 14-2s0 6-2 14L40 34l-10-10z"/><path d="M30 24l-8 2-4 6 10 2M40 34l-2 8-6 4-2-10"/><circle cx="44" cy="20" r="2.4"/>`),
   // chip with a spark
   ai: wrap(`<rect x="16" y="16" width="32" height="32" rx="5"/><path d="M26 6v10M38 6v10M26 48v10M38 48v10M6 26h10M6 38h10M48 26h10M48 38h10"/><path d="M32 24l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/>`),
   // coin + rising arrow
@@ -45,6 +60,8 @@ export const SECTOR_ICONS = {
 
 // [wash, ink]
 export const SECTOR_TONES = {
+  'impact-500': ['#fbe3d9', '#b4441c'],
+  'angels-500': ['#fff1c2', '#8a6100'],
   'ai-500': ['#e6e0f2', '#4c3a8a'],
   'fintech-500': ['#dbe8f5', '#1f5a9c'],
   'climate-500': ['#d8efe0', '#1b7a4a'],
