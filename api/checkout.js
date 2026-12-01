@@ -123,6 +123,8 @@ export default async function handler(req, res) {
       custom_text: { submit: { message: `By paying you agree to the Terms (${siteUrl()}/terms) and ask for immediate delivery of this digital product, so the right of withdrawal ends once it is delivered.` } },
       custom_fields: [{ key: 'first_name', label: { type: 'custom', custom: 'First name' }, type: 'text', text: { maximum_length: 40 } }],
       invoice_creation: { enabled: true },
+      // Businesses can add their company name and VAT/tax ID, which then show on the invoice.
+      tax_id_collection: { enabled: true },
       metadata: {
         product: 'investor-lists',
         slugs: slugs.join(','),
