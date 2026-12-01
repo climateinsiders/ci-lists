@@ -46,18 +46,22 @@ async function sb(path, { method = 'GET', body, prefer } = {}) {
   return text ? JSON.parse(text) : null;
 }
 
-// Sector lists (data/sectors.json) are sold one by one. They are never part of the "all 10" bundle.
-let sectorSet;
-export function sectorSlugs() {
-  if (!sectorSet) {
-    try { sectorSet = new Set(JSON.parse(readFileSync(new URL('../data/sectors.json', import.meta.url), 'utf8')).lists.map((l) => l.slug)); }
-    catch { sectorSet = new Set(); }
-  }
-  return sectorSet;
-}
+// Sector lists (data/sectors.json) and stage lists (data/stages.json) are people lists sold one by one.
+// They are never part of the "all 10" region bundle and are delivered as people rows with stage + cheque size.
+const slugsIn = (file) => {
+  try { return JSON.parse(readFileSync(new URL(`../data/${file}`, import.meta.url), 'utf8')).lists.map((l) => l.slug); }
+  catch { return []; }
+};
+let sectorOnly, stageSet, peopleSet;
+export function sectorOnlySlugs() { return (sectorOnly ||= new Set(slugsIn('sectors.json'))); }
+export function stageSlugs() { return (stageSet ||= new Set(slugsIn('stages.json'))); }
+export function sectorSlugs() { return (peopleSet ||= new Set([...sectorOnlySlugs(), ...stageSlugs()])); }
+// true for sector AND stage lists (people format, outside the region bundle)
 export const isSectorSlug = (slug) => sectorSlugs().has(slug);
+export const isStageSlug = (slug) => stageSlugs().has(slug);
+// the $1,490 sector bundle: sector lists only, never the stage lists
 export async function getSectorLists() {
-  return (await getActiveLists()).filter((l) => isSectorSlug(l.slug));
+  return (await getActiveLists()).filter((l) => sectorOnlySlugs().has(l.slug));
 }
 export function sectorBundleInfo() {
   try { return JSON.parse(readFileSync(new URL('../data/sectors.json', import.meta.url), 'utf8')).bundle; } catch { return { unique_investors: 0 }; }

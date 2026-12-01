@@ -1,0 +1,1110 @@
+{
+ "generated": "from public.investors via stage_list_build, see docs/stage-lists.md",
+ "lists": [
+  {
+   "slug": "preseed-500",
+   "sector": "preseed",
+   "kind": "stage",
+   "keyword": "PRESEED",
+   "name": "500 pre-seed investors",
+   "short_name": "Pre-seed",
+   "topic": "pre-seed",
+   "tagline": "The angels, family offices and micro funds who write the first cheque. Email and LinkedIn on every row.",
+   "region_note": "Investors from 38 countries, best match first.",
+   "icon": "preseed",
+   "price_cents": 13000,
+   "sort_order": 41,
+   "csv_filename": "climate-insiders-preseed-500-investors.csv",
+   "airtable_url": null,
+   "image_url": null,
+   "value_points": [
+    "The best 500 of the 3,963 pre-seed investors in our database: 289 angels, 119 family offices and the funds that write the first cheque.",
+    "389 verified emails and LinkedIn on 475. Every one of the 500 rows has an email.",
+    "423 different firms. Two people per firm at most, so you reach more of the market.",
+    "38 countries, led by the United States, the United Kingdom and Israel. Median cheque up to $500k.",
+    "Thesis on 127, portfolio highlights on 86, and a line on how to approach each investor.",
+    "Wrong row? Reply, I fix it. Free, forever."
+   ],
+   "pool": 3963,
+   "stats": {
+    "rows": 500,
+    "emails": 500,
+    "verified": 389,
+    "linkedin": 475,
+    "firms": 423,
+    "countries": 38,
+    "angels": 289,
+    "family_offices": 119,
+    "median_check_max": 500,
+    "about": 127,
+    "portfolio": 86
+   },
+   "sample": [
+    {
+     "name": "Gillian Tee",
+     "title": "Founder and Chief Executive Officer",
+     "firm": "Antler",
+     "country": "Singapore",
+     "region": null,
+     "city": null,
+     "email": null,
+     "email_masked": "••••••@homage.co",
+     "website": "http://www.antler.co",
+     "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQHAN22658BwyQ/profile-displayphoto-scale_200_200/B56ZhakuB_HQAY-/0/1753866232519?e=2147483647&v=beta&t=g4M6CEeKS4cN6f8v8MG1A78fFAPhrh9mOjEIRYga888",
+     "logo_url": "https://cdn.prod.website-files.com/68c1084e137e63873a526f0f/6945175fed3b6139e22e7c00_antler-favicon.png",
+     "extra": {
+      "kind": "Angel",
+      "check": "$5k to $50k",
+      "stage": "Seed · Pre-seed"
+     }
+    },
+    {
+     "name": "Eyal Baumel",
+     "title": "Founder at Flywheel",
+     "firm": "NFX",
+     "country": "United States",
+     "region": null,
+     "city": null,
+     "email": null,
+     "email_masked": "••••••@flywheel.la",
+     "website": "http://www.nfx.com",
+     "photo_url": "https://media.licdn.com/dms/image/v2/C5603AQFSPd0Yh3tiyQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1641048215058?e=2147483647&v=beta&t=orozrB63iuKMLWurPcPFPOO75wVhltuuigJlEkmpdOA",
+     "logo_url": null,
+     "extra": {
+      "kind": "Angel",
+      "check": "$50k to $100k",
+      "stage": "Seed · Pre-seed"
+     }
+    },
+    {
+     "name": "Vineet Agarwal",
+     "title": "Director, Corporate Development",
+     "firm": "Antler",
+     "country": "India",
+     "region": null,
+     "city": "Bengaluru",
+     "email": null,
+     "email_masked": "••••••@razorpay.com",
+     "website": "http://www.antler.co",
+     "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQECCnIq20LuAg/profile-displayphoto-shrink_200_200/B56ZSKHT_wHoAc-/0/1737483961540?e=2147483647&v=beta&t=e89ukJ3RxoIzWpT_vvmOIdQCzzKzv_P51BPzYAy0LJg",
+     "logo_url": "https://cdn.prod.website-files.com/68c1084e137e63873a526f0f/6945175fed3b6139e22e7c00_antler-favicon.png",
+     "extra": {
+      "kind": "Angel",
+      "check": "$100k to $5M",
+      "stage": "Seed · Pre-seed"
+     }
+    },
+    {
+     "name": "Jag Singh",
+     "title": "Managing Partner",
+     "firm": "Angel Invest",
+     "country": null,
+     "region": null,
+     "city": "Berlin",
+     "email": null,
+     "email_masked": "••••••@angelinvest.ventures",
+     "website": "http://www.angelinvest.ventures",
+     "photo_url": "https://media.licdn.com/dms/image/v2/D4E03AQHF5iNu-Ej76Q/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1726179727452?e=2147483647&v=beta&t=9yvDO2xgyG0UgyXN2SBNqRORTnlBSn9_k3cj4PJuqwk",
+     "logo_url": null,
+     "extra": {
+      "kind": "Angel",
+      "check": "Up to $100k",
+      "stage": "Series A · Seed · Pre-seed"
+     }
+    },
+    {
+     "name": "Ram Yonish",
+     "title": "Founder & CEO",
+     "firm": "ILAngelClub",
+     "country": "Israel",
+     "region": null,
+     "city": null,
+     "email": null,
+     "email_masked": "••••••@ilangelclub.com",
+     "website": null,
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/01156a4d-d0f2-4908-b691-ab6e1ed1491d.jpg",
+     "logo_url": null,
+     "extra": {
+      "kind": "Angel",
+      "check": "$100k to $1M",
+      "stage": "Pre-seed"
+     }
+    },
+    {
+     "name": "Thomas Witt",
+     "title": "Founder & CEO",
+     "firm": "Expedite Ventures",
+     "country": null,
+     "region": null,
+     "city": "Berlin",
+     "email": null,
+     "email_masked": "••••••@vendis.ai",
+     "website": null,
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/01a694ff-e8e7-47d3-95a5-d242f7854c05.jpg",
+     "logo_url": null,
+     "extra": {
+      "kind": "Angel",
+      "check": "$25k to $250k",
+      "stage": "Seed · Pre-seed"
+     }
+    },
+    {
+     "name": "Stephen Bulfer",
+     "title": "Co-founder & GM",
+     "firm": "Berkeley Angel Network",
+     "country": "United States",
+     "region": null,
+     "city": "San Francisco",
+     "email": null,
+     "email_masked": "••••••@everestcapitalcre.com",
+     "website": null,
+     "photo_url": "https://media.licdn.com/dms/image/v2/C4E03AQEbSuVCZS3UIw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1660834528951?e=2147483647&v=beta&t=sqUQoj3fBhv-r9UFuIhLz_RuQlzEZ70AzVc_Q7O8IFk",
+     "logo_url": null,
+     "extra": {
+      "kind": "Angel",
+      "check": "$5k to $50k",
+      "stage": "Seed · Pre-seed"
+     }
+    },
+    {
+     "name": "Jasper Masemann",
+     "title": "General Partner",
+     "firm": "Cherry Ventures",
+     "country": null,
+     "region": null,
+     "city": "Berlin",
+     "email": null,
+     "email_masked": "••••••@discovery-ventures.com",
+     "website": null,
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/0914de85-1135-4095-aea6-4f29a6ce8b04.jpg",
+     "logo_url": "https://cdn.prod.website-files.com/697f93ad7d63d775baed46f8/69adfb2aecd7a4b431782bf9_weblicp.png",
+     "extra": {
+      "kind": "Angel",
+      "check": "$580k to $4.6M",
+      "stage": "Seed · Series B · Series A · Pre-seed"
+     }
+    },
+    {
+     "name": "Ville Vesterinen",
+     "title": "Founder",
+     "firm": "Atomico",
+     "country": "Finland",
+     "region": null,
+     "city": "Helsinki",
+     "email": null,
+     "email_masked": "••••••@swappie.com",
+     "website": "https://www.atomico.com/",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/0f8a5b44-4826-48da-a7f1-be854b110d96.jpg",
+     "logo_url": null,
+     "extra": {
+      "kind": "Angel",
+      "check": "$25k to $100k",
+      "stage": "Seed · Pre-seed"
+     }
+    },
+    {
+     "name": "Nicole Krystal Crentsil",
+     "title": "Founder & Chief Executive Officer",
+     "firm": "Ada Ventures",
+     "country": "United Kingdom",
+     "region": null,
+     "city": null,
+     "email": null,
+     "email_masked": "••••••@blackgirlfest.com",
+     "website": null,
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/0fbfb51d-6ebb-4f59-ae66-146417297886.jpg",
+     "logo_url": "https://cdn.prod.website-files.com/66c4a2417b27d476937f0b0c/675ed2e1b0486ab0bfaabf2a_Ada%20Ventures%20logo%20-%20white%20-%20footer.png",
+     "extra": {
+      "kind": "Angel",
+      "check": "$250k to $1M",
+      "stage": "Seed · Pre-seed"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "seed-500",
+   "sector": "seed",
+   "kind": "stage",
+   "keyword": "SEED",
+   "name": "500 seed investors",
+   "short_name": "Seed",
+   "topic": "seed",
+   "tagline": "The funds that lead and fill seed rounds, ranked by fit. Email and LinkedIn on every row.",
+   "region_note": "Investors from 41 countries, best match first.",
+   "icon": "seed",
+   "price_cents": 13000,
+   "sort_order": 42,
+   "csv_filename": "climate-insiders-seed-500-investors.csv",
+   "airtable_url": null,
+   "image_url": null,
+   "value_points": [
+    "The best 500 of the 8,420 seed investors in our database, ranked by fit.",
+    "484 verified emails and LinkedIn on 500. Every one of the 500 rows has an email.",
+    "387 different firms. Two people per firm at most, so you reach more of the market.",
+    "41 countries, led by the United States, the United Kingdom and Germany. Median cheque up to $5M.",
+    "Thesis on 235, portfolio highlights on 301, and a line on how to approach each investor.",
+    "Wrong row? Reply, I fix it. Free, forever."
+   ],
+   "pool": 8420,
+   "stats": {
+    "rows": 500,
+    "emails": 500,
+    "verified": 484,
+    "linkedin": 500,
+    "firms": 387,
+    "countries": 41,
+    "angels": 0,
+    "family_offices": 12,
+    "median_check_max": 5000,
+    "about": 235,
+    "portfolio": 301
+   },
+   "sample": [
+    {
+     "name": "David Fialkow",
+     "title": "Co-founder and Managing Director",
+     "firm": "General Catalyst",
+     "country": "United States",
+     "region": null,
+     "city": "Cambridge",
+     "email": null,
+     "email_masked": "••••••@generalcatalyst.com",
+     "website": "http://www.generalcatalyst.com",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/10c598a2-e02d-4aee-8f72-f0288cb29194.jpg",
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$500k to $2M",
+      "stage": "Series A · Seed"
+     }
+    },
+    {
+     "name": "Paul Conway",
+     "title": "General Partner Emeritus",
+     "firm": "Spark Capital",
+     "country": "United States",
+     "region": null,
+     "city": "Boston",
+     "email": null,
+     "email_masked": "••••••@sparkcapital.com",
+     "website": "http://www.sparkcapital.com",
+     "photo_url": "https://media-exp1.licdn.com/dms/image/C4D03AQEyqBNR5_OPQg/profile-displayphoto-shrink_200_200/0/1619813713352?e=1658361600&v=beta&t=FLMaF9hfkaIDrj09uhjDDGOxUDCGDfJU6yHGgdHepqo",
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$100k to $5M",
+      "stage": "Series B · Seed · Series A"
+     }
+    },
+    {
+     "name": "Alexandre Momeni",
+     "title": "Partner",
+     "firm": "General Catalyst",
+     "country": "United Kingdom",
+     "region": null,
+     "city": "London",
+     "email": null,
+     "email_masked": "••••••@generalcatalyst.com",
+     "website": "http://www.generalcatalyst.com",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/208f31ed-d650-4bc1-8c3a-86d82acafb98.jpg",
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$500k to $2M",
+      "stage": "Seed · Series A"
+     }
+    },
+    {
+     "name": "Rob Hayes",
+     "title": "Partner",
+     "firm": "First Round Capital",
+     "country": "United States",
+     "region": null,
+     "city": "New York",
+     "email": null,
+     "email_masked": "••••••@firstround.com",
+     "website": "http://www.firstround.com",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/4e1aaa03-c31d-4b96-9b80-1e0631a7a272.jpg",
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$100k to $5M",
+      "stage": "Seed · Pre-seed"
+     }
+    },
+    {
+     "name": "Jessy Rivest",
+     "title": "Investment Partner",
+     "firm": "Khosla Ventures",
+     "country": "United States",
+     "region": null,
+     "city": "Palo Alto",
+     "email": null,
+     "email_masked": "••••••@khoslaventures.com",
+     "website": "http://www.khoslaventures.com",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/42273.jpg",
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$100k to $5M",
+      "stage": "Seed · Series A"
+     }
+    },
+    {
+     "name": "Jeff Doran",
+     "title": "General Partner & Head of Investor Relations",
+     "firm": "Spark Capital",
+     "country": "United States",
+     "region": null,
+     "city": "Boston",
+     "email": null,
+     "email_masked": "••••••@sparkcapital.com",
+     "website": "http://www.sparkcapital.com",
+     "photo_url": "https://media.licdn.com/dms/image/v2/C4D03AQE_wf2w4ZQ5Yg/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1614267106250?e=2147483647&v=beta&t=d0Vg6TzOevfBWdMWXTvg-B2Z5-_35jpETrX0AMGeQqY",
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$100k to $5M",
+      "stage": "Series B · Seed · Series A"
+     }
+    },
+    {
+     "name": "Britt Danneman",
+     "title": "Partner",
+     "firm": "Alpha Edison",
+     "country": "United States",
+     "region": null,
+     "city": "Los Angeles",
+     "email": null,
+     "email_masked": "••••••@alphaedison.com",
+     "website": "alphaedison.com",
+     "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQFvcBdYjiYl8Q/profile-displayphoto-shrink_200_200/B56ZWrQ.iQGsAY-/0/1742335110317?e=2147483647&v=beta&t=6PlLF9vQ5zDocvSbwSTDsCtiGkd_HB0QCVHZaxZnb9s",
+     "logo_url": "http://static1.squarespace.com/static/6652b952f4b2981a3a5f72e5/t/67094b4edfa3fc37512b3aef/1728662350984/AE_Sml.png?format=1500w",
+     "extra": {
+      "kind": "VC fund",
+      "check": "$100k to $5M",
+      "stage": "Series A · Seed"
+     }
+    },
+    {
+     "name": "Fen Zhao",
+     "title": "Venture Investor; Head of Data Science",
+     "firm": "Alpha Edison",
+     "country": "United States",
+     "region": null,
+     "city": "Los Angeles",
+     "email": null,
+     "email_masked": "••••••@alphaedison.com",
+     "website": "alphaedison.com",
+     "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQGXCfR8Kz3Raw/profile-displayphoto-shrink_200_200/B56ZWQ2mXpGoAc-/0/1741891988726?e=2147483647&v=beta&t=Pfk-MOeoPxl0mPLDVpTr2NQ1QvUFymCAicM8u44YNiQ",
+     "logo_url": "http://static1.squarespace.com/static/6652b952f4b2981a3a5f72e5/t/67094b4edfa3fc37512b3aef/1728662350984/AE_Sml.png?format=1500w",
+     "extra": {
+      "kind": "VC fund",
+      "check": "$100k to $5M",
+      "stage": "Series A · Seed"
+     }
+    },
+    {
+     "name": "Lurdes Gramaxo",
+     "title": "Partner",
+     "firm": "Bynd Venture Capital",
+     "country": "Portugal",
+     "region": null,
+     "city": "Porto",
+     "email": null,
+     "email_masked": "••••••@bynd.vc",
+     "website": "bynd.vc",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/a396b00a-7950-48d8-aab1-1ed17e270b9a.jpg",
+     "logo_url": "https://bynd.vc/images/logo-bynd-color.svg",
+     "extra": {
+      "kind": "VC fund",
+      "check": "$100k to $5M",
+      "stage": "Series A · Seed"
+     }
+    },
+    {
+     "name": "Elliot Levy",
+     "title": "Chief of Staff",
+     "firm": "DreamIt Ventures",
+     "country": "United States",
+     "region": null,
+     "city": "Philadelphia",
+     "email": null,
+     "email_masked": "••••••@insitehealth.net",
+     "website": "dreamit.com",
+     "photo_url": "https://media.licdn.com/dms/image/v2/D4E03AQFNP3A9h5jv9A/profile-displayphoto-scale_200_200/B4EZtSZRTgI0AY-/0/1766613915281?e=2147483647&v=beta&t=SwQYrAW6ANFc6cxlZurE5xwb-AyJiow5u4KxGYQQ5N0",
+     "logo_url": "https://images.squarespace-cdn.com/content/v1/56ffac8ae707eb5e3e89d16b/1560302629552-1TXTNQ98HWLY638SIWNA/Dreamit-D%402x.png",
+     "extra": {
+      "kind": "VC fund",
+      "check": "$750k to $2M",
+      "stage": "Seed · Series A"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "series-a-500",
+   "sector": "series-a",
+   "kind": "stage",
+   "keyword": "SERIESA",
+   "name": "500 Series A investors",
+   "short_name": "Series A",
+   "topic": "Series A",
+   "tagline": "The partners who write Series A cheques, ranked by fit. Email and LinkedIn on every row.",
+   "region_note": "Investors from 26 countries, best match first.",
+   "icon": "series-a",
+   "price_cents": 13000,
+   "sort_order": 43,
+   "csv_filename": "climate-insiders-series-a-500-investors.csv",
+   "airtable_url": null,
+   "image_url": null,
+   "value_points": [
+    "The best 500 of the 2,765 Series A investors in our database, ranked by fit.",
+    "485 verified emails and LinkedIn on 500. Every one of the 500 rows has an email.",
+    "356 different firms. Two people per firm at most, so you reach more of the market.",
+    "26 countries, led by the United States, Israel and the United Kingdom. Median cheque up to $10M.",
+    "Thesis on 176, portfolio highlights on 146, and a line on how to approach each investor.",
+    "Wrong row? Reply, I fix it. Free, forever."
+   ],
+   "pool": 2765,
+   "stats": {
+    "rows": 500,
+    "emails": 500,
+    "verified": 485,
+    "linkedin": 500,
+    "firms": 356,
+    "countries": 26,
+    "angels": 0,
+    "family_offices": 22,
+    "median_check_max": 10000,
+    "about": 176,
+    "portfolio": 146
+   },
+   "sample": [
+    {
+     "name": "Jamie Sullivan",
+     "title": "Partner",
+     "firm": "Andreessen Horowitz",
+     "country": "United States",
+     "region": null,
+     "city": "San Francisco",
+     "email": null,
+     "email_masked": "••••••@a16z.com",
+     "website": "https://a16z.com/",
+     "photo_url": "https://media.licdn.com/dms/image/v2/C5603AQFUUNld6sowSw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1517025667256?e=2147483647&v=beta&t=r7gEGfKTOiZ8E7RirD8wyHBfVBvLcULTToKWTAYI8p8",
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$1M to $10M",
+      "stage": "Seed · Series A"
+     }
+    },
+    {
+     "name": "Kevin Thau",
+     "title": "Venture Partner",
+     "firm": "Spark Capital",
+     "country": "United States",
+     "region": null,
+     "city": "New York",
+     "email": null,
+     "email_masked": "••••••@sparkcapital.com",
+     "website": "http://www.sparkcapital.com",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/46ef7f74-65a6-465c-b4a3-79111eccb819.jpg",
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$5M to $15M",
+      "stage": "Series A"
+     }
+    },
+    {
+     "name": "Meera Clark",
+     "title": "Partner",
+     "firm": "Obvious Ventures",
+     "country": "United States",
+     "region": null,
+     "city": "San Francisco",
+     "email": null,
+     "email_masked": "••••••@redpoint.com",
+     "website": "http://www.obvious.com",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/67944e90-5967-4758-b820-cfa6077fa1cd.jpg",
+     "logo_url": "https://obvious.com/wp-content/uploads/2025/10/Obvious-OpenGraph.jpg",
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$1M to $10M",
+      "stage": "Seed · Series A"
+     }
+    },
+    {
+     "name": "Prayank Swaroop",
+     "title": "Partner",
+     "firm": "Accel",
+     "country": null,
+     "region": null,
+     "city": "Bengaluru",
+     "email": null,
+     "email_masked": "••••••@accel.com",
+     "website": "http://www.accel.com",
+     "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQF4x80NTF_azQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1718274720240?e=2147483647&v=beta&t=37N4B2hBVvmpBixF1WTIr1-rRsBnQizNflHlAoU-xF4",
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$300k to $10M",
+      "stage": "Seed · Series A · Pre-seed"
+     }
+    },
+    {
+     "name": "Ivan Zhou",
+     "title": "Partner",
+     "firm": "Accel",
+     "country": "United States",
+     "region": null,
+     "city": "San Francisco",
+     "email": null,
+     "email_masked": "••••••@accel.com",
+     "website": "http://www.accel.com",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/a772ba41-ad42-42f8-974d-05c46503b813.jpg",
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$500k to $20M",
+      "stage": "Series A · Seed"
+     }
+    },
+    {
+     "name": "Todd Jackson",
+     "title": "Partner",
+     "firm": "First Round Capital",
+     "country": "United States",
+     "region": null,
+     "city": "San Francisco",
+     "email": null,
+     "email_masked": "••••••@firstround.com",
+     "website": "http://www.firstround.com",
+     "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQHU1yA3oUCiAQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1689719558068?e=2147483647&v=beta&t=PIMBZiZL46hse1-g0Xi7rWrvXrrIAeUI5oYB9tuQ89I",
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$100k to $12M",
+      "stage": "Seed · Series A · Pre-seed"
+     }
+    },
+    {
+     "name": "Lasse Lehtinen",
+     "title": "General Partner",
+     "firm": "Icebreaker.vc",
+     "country": "Finland",
+     "region": null,
+     "city": "Helsinki",
+     "email": null,
+     "email_masked": "••••••@icebreaker.vc",
+     "website": "icebreaker.vc",
+     "photo_url": "https://media.licdn.com/dms/image/v2/D4D03AQE4Ra6N-b_tYQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1727987453094?e=2147483647&v=beta&t=4f-CvayJU3_IIB2AhsPpZv6K51IFn8OO5-yWRVaKP9M",
+     "logo_url": "https://cdn.prod.website-files.com/678a23c8a43f7d664993e3a0/678a23c8a43f7d664993e3ae_654a589796c709777a213e36_e-p-500.png",
+     "extra": {
+      "kind": "VC fund",
+      "check": "$1M to $5M",
+      "stage": "Seed · Series A"
+     }
+    },
+    {
+     "name": "Alex Finkelstein",
+     "title": "General Partner",
+     "firm": "Spark Capital",
+     "country": "United States",
+     "region": null,
+     "city": "Boston",
+     "email": null,
+     "email_masked": "••••••@sparkcapital.com",
+     "website": "http://www.sparkcapital.com",
+     "photo_url": null,
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$5M to $15M",
+      "stage": "Seed · Series B · Series A"
+     }
+    },
+    {
+     "name": "Vivek Ranadive",
+     "title": "Chairman, CEO, & Governor",
+     "firm": "Bow Capital",
+     "country": "United States",
+     "region": null,
+     "city": "Palo Alto",
+     "email": null,
+     "email_masked": "••••••@kings.com",
+     "website": "bowcapital.com",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/7c800f4f-0edf-4832-a322-7a1689967595.jpg",
+     "logo_url": "https://bowcapital.com/wp-content/uploads/2021/12/logo-156px@1x.png",
+     "extra": {
+      "kind": "VC fund",
+      "check": "$100k to $10M",
+      "stage": "Series B · Series A"
+     }
+    },
+    {
+     "name": "Chris Bischoff",
+     "title": "Managing Director & COO of GC Capital (GC Funds)",
+     "firm": "General Catalyst",
+     "country": null,
+     "region": null,
+     "city": null,
+     "email": null,
+     "email_masked": "••••••@generalcatalyst.com",
+     "website": "http://www.generalcatalyst.com",
+     "photo_url": null,
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$500k to $10M",
+      "stage": "Series B · Seed · Series A"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "series-b-500",
+   "sector": "series-b",
+   "kind": "stage",
+   "keyword": "SERIESB",
+   "name": "500 Series B investors",
+   "short_name": "Series B",
+   "topic": "Series B",
+   "tagline": "The funds that lead and join Series B rounds, ranked by fit. Email and LinkedIn on every row.",
+   "region_note": "Investors from 20 countries, best match first.",
+   "icon": "series-b",
+   "price_cents": 13000,
+   "sort_order": 44,
+   "csv_filename": "climate-insiders-series-b-500-investors.csv",
+   "airtable_url": null,
+   "image_url": null,
+   "value_points": [
+    "The best 500 of the 1,099 Series B investors in our database, ranked by fit.",
+    "401 verified emails and LinkedIn on 460. Every one of the 500 rows has an email.",
+    "237 different firms. Four people per firm at most, so you reach more of the market.",
+    "20 countries, led by the United States, France and Israel. Median cheque up to $34M.",
+    "Thesis on 158, portfolio highlights on 116, and a line on how to approach each investor.",
+    "Wrong row? Reply, I fix it. Free, forever."
+   ],
+   "pool": 1099,
+   "stats": {
+    "rows": 500,
+    "emails": 500,
+    "verified": 401,
+    "linkedin": 460,
+    "firms": 237,
+    "countries": 20,
+    "angels": 0,
+    "family_offices": 32,
+    "median_check_max": 34000,
+    "about": 158,
+    "portfolio": 116
+   },
+   "sample": [
+    {
+     "name": "Subrata Mitra",
+     "title": "Partner",
+     "firm": "Accel",
+     "country": "India",
+     "region": null,
+     "city": "Bengaluru",
+     "email": null,
+     "email_masked": "••••••@accel.com",
+     "website": "http://www.accel.com",
+     "photo_url": "https://media.licdn.com/dms/image/v2/C5103AQHXa8EmH2GCsQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1556601521788?e=2147483647&v=beta&t=WvKWXD9D3UL8T2Z3imwklweZeTROMA27_jfEuhGYYd0",
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$1M to $30M",
+      "stage": "Series B · Series A · Pre-seed"
+     }
+    },
+    {
+     "name": "Alice Brooks",
+     "title": "Partner",
+     "firm": "Khosla Ventures",
+     "country": "United States",
+     "region": null,
+     "city": "San Francisco",
+     "email": null,
+     "email_masked": "••••••@khoslaventures.com",
+     "website": "http://www.khoslaventures.com",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/1669ae23-be40-4c0b-b1b0-60da40662206.jpg",
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$100k to $50M",
+      "stage": "Series B · Series A · Seed"
+     }
+    },
+    {
+     "name": "David Haber",
+     "title": "General Partner",
+     "firm": "Andreessen Horowitz",
+     "country": "United States",
+     "region": null,
+     "city": "New York",
+     "email": null,
+     "email_masked": "••••••@a16z.com",
+     "website": "https://a16z.com/",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/357f7724-ec23-409f-9328-8b3b95133363.jpg",
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$500k to $40M",
+      "stage": "Series B · Series A · Seed"
+     }
+    },
+    {
+     "name": "Kanu Gulati",
+     "title": "Partner",
+     "firm": "Khosla Ventures",
+     "country": "United States",
+     "region": null,
+     "city": "San Francisco",
+     "email": null,
+     "email_masked": "••••••@khoslaventures.com",
+     "website": "http://www.khoslaventures.com",
+     "photo_url": "https://media.licdn.com/dms/image/v2/C5603AQEF7hOOF5sCBQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1578435343641?e=2147483647&v=beta&t=q3Q8tmsMdVIqYveFbbK_C3QMqxZAfbh4Jbk2whal8qA",
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$100k to $50M",
+      "stage": "Seed · Series B · Series A"
+     }
+    },
+    {
+     "name": "Katherine Boyle",
+     "title": "General Partner",
+     "firm": "Andreessen Horowitz",
+     "country": "United States",
+     "region": null,
+     "city": "Palo Alto",
+     "email": null,
+     "email_masked": "••••••@a16z.com",
+     "website": "https://a16z.com/",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/aed969f5-b0fc-40b4-849a-fafe3416dde8.jpg",
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$1M to $50M",
+      "stage": "Seed · Series B · Series A"
+     }
+    },
+    {
+     "name": "Angela Strange",
+     "title": "General Partner",
+     "firm": "Andreessen Horowitz",
+     "country": "United States",
+     "region": null,
+     "city": "San Francisco",
+     "email": null,
+     "email_masked": "••••••@a16z.com",
+     "website": "https://a16z.com/",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/e9e18ee4-e561-43db-ac32-9ba8e04fddbb.jpg",
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$2M to $50M",
+      "stage": "Seed · Series B · Series A"
+     }
+    },
+    {
+     "name": "Jon Chu",
+     "title": "Partner",
+     "firm": "Khosla Ventures",
+     "country": "United States",
+     "region": null,
+     "city": "Seattle",
+     "email": null,
+     "email_masked": "••••••@khoslaventures.com",
+     "website": "http://www.khoslaventures.com",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/ff42f1cd-ed40-4b71-89c7-277e0c712d02.jpg",
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$200k to $30M",
+      "stage": "Seed · Series B · Series A · Pre-seed"
+     }
+    },
+    {
+     "name": "Yoko Li",
+     "title": "Partner (AI & Infra Investment)",
+     "firm": "Andreessen Horowitz",
+     "country": "United States",
+     "region": null,
+     "city": "San Francisco",
+     "email": null,
+     "email_masked": "••••••@a16z.com",
+     "website": "https://a16z.com/",
+     "photo_url": null,
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$500k to $40M",
+      "stage": "Series B · Series A · Seed · Pre-seed"
+     }
+    },
+    {
+     "name": "Dave Wechsler",
+     "title": "Chief Business Officer",
+     "firm": "OMERS Ventures",
+     "country": "Canada",
+     "region": null,
+     "city": "San Francisco",
+     "email": null,
+     "email_masked": "••••••@plume.com",
+     "website": "omersventures.com",
+     "photo_url": "https://media.licdn.com/dms/image/v2/D5603AQHEnuCyKnBMNg/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1702341602999?e=2147483647&v=beta&t=zNabUuJwmj3Ees0qRFY64ZCJ0HT5JIV2f6yj6DjaEgI",
+     "logo_url": "https://images.ctfassets.net/hh9w3shcgits/7ICYzR3v6M49cGmqHl8c6d/3d8339fa04bc84ebb578ca6833a2c645/OMERS_Ventures_RGB_Primary_Blue.svg",
+     "extra": {
+      "kind": "VC fund",
+      "check": "$5M to $20M",
+      "stage": "Series B · Series A"
+     }
+    },
+    {
+     "name": "Quentin Clark",
+     "title": "Managing Director",
+     "firm": "General Catalyst",
+     "country": "United States",
+     "region": null,
+     "city": "San Francisco",
+     "email": null,
+     "email_masked": "••••••@generalcatalyst.com",
+     "website": "http://www.generalcatalyst.com",
+     "photo_url": null,
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$500k to $25M",
+      "stage": "Series B · Series A · Seed"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "growth-500",
+   "sector": "growth",
+   "kind": "stage",
+   "keyword": "GROWTH",
+   "name": "467 growth and Series C+ investors",
+   "short_name": "Growth",
+   "topic": "growth",
+   "tagline": "Large funds and institutions writing Series C and growth cheques. Email and LinkedIn on every row.",
+   "region_note": "Investors from 19 countries, best match first.",
+   "icon": "growth",
+   "price_cents": 13000,
+   "sort_order": 45,
+   "csv_filename": "climate-insiders-growth-500-investors.csv",
+   "airtable_url": null,
+   "image_url": null,
+   "value_points": [
+    "The best 467 of the 919 growth investors in our database: the large funds, crossover funds and institutions that lead growth rounds.",
+    "320 verified emails and LinkedIn on 343. Every one of the 467 rows has an email.",
+    "131 different firms. Ten people per firm at most, so you reach more of the market.",
+    "19 countries, led by the United States, France and the United Kingdom. Median cheque up to $100M.",
+    "Thesis on 160, portfolio highlights on 150, and a line on how to approach each investor.",
+    "Wrong row? Reply, I fix it. Free, forever."
+   ],
+   "pool": 919,
+   "stats": {
+    "rows": 467,
+    "emails": 467,
+    "verified": 320,
+    "linkedin": 343,
+    "firms": 131,
+    "countries": 19,
+    "angels": 0,
+    "family_offices": 12,
+    "median_check_max": 100000,
+    "about": 160,
+    "portfolio": 150
+   },
+   "sample": [
+    {
+     "name": "Eric Kaplan",
+     "title": "Vice President",
+     "firm": "Bessemer Venture Partners",
+     "country": null,
+     "region": null,
+     "city": "New York",
+     "email": null,
+     "email_masked": "••••••@bvp.com",
+     "website": "http://www.bvp.com",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/18e53069-cc30-43da-91ee-64db2437b3ad.jpg",
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$1M to $250M",
+      "stage": "Series B"
+     }
+    },
+    {
+     "name": "Andrew Braccia",
+     "title": "Partner",
+     "firm": "Accel",
+     "country": "United States",
+     "region": null,
+     "city": "Burlingame",
+     "email": null,
+     "email_masked": "••••••@accel.com",
+     "website": "http://www.accel.com",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/5960.jpg",
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$15M to $70M",
+      "stage": "Series B · Seed · Series A"
+     }
+    },
+    {
+     "name": "Joey Krug",
+     "title": "Partner",
+     "firm": "Founders Fund",
+     "country": null,
+     "region": null,
+     "city": "San Juan",
+     "email": null,
+     "email_masked": "••••••@foundersfund.com",
+     "website": "http://www.foundersfund.com",
+     "photo_url": "https://media.licdn.com/dms/image/v2/D4E03AQFNkF83u68y6Q/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1729477782298?e=2147483647&v=beta&t=csALR0Vo81OKteR7xs5R-8JdH4QDQiTvyrlb-bli8HM",
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$500k to $150M",
+      "stage": "Series B · Seed · Series A"
+     }
+    },
+    {
+     "name": "Ethan Choi",
+     "title": "Partner",
+     "firm": "Khosla Ventures",
+     "country": "United States",
+     "region": null,
+     "city": "Menlo Park",
+     "email": null,
+     "email_masked": "••••••@khoslaventures.com",
+     "website": "http://www.khoslaventures.com",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/51f4f2ac-8dd9-40fc-a0c5-b5a27bb8b515.jpg",
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$15M to $70M",
+      "stage": "Series B · Series A · Seed"
+     }
+    },
+    {
+     "name": "Ben Quazzo",
+     "title": "Partner",
+     "firm": "Accel",
+     "country": "United States",
+     "region": null,
+     "city": "San Francisco",
+     "email": null,
+     "email_masked": "••••••@accel.com",
+     "website": "http://www.accel.com",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/5faf44bc-dd44-4cd3-83a1-d1584a37e6bb.jpg",
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$15M to $70M",
+      "stage": "Series B · Series A"
+     }
+    },
+    {
+     "name": "Corinne Riley",
+     "title": "Partner",
+     "firm": "Greylock",
+     "country": "United States",
+     "region": null,
+     "city": "San Francisco",
+     "email": null,
+     "email_masked": "••••••@greylock.com",
+     "website": "https://www.greylock.com/",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/7cf47410-324a-45da-8356-6ee179ff5597.jpg",
+     "logo_url": "https://greylock.com/wp-content/uploads/2023/10/greylock-logo-1.svg",
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$500k to $200M",
+      "stage": "Seed · Series B · Series A"
+     }
+    },
+    {
+     "name": "Ben Fletcher",
+     "title": "Partner",
+     "firm": "Accel",
+     "country": "United States",
+     "region": null,
+     "city": "San Francisco",
+     "email": null,
+     "email_masked": "••••••@accel.com",
+     "website": "http://www.accel.com",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/bbe946b5-783a-4a97-88e3-2b00feb36c88.jpg",
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$15M to $70M",
+      "stage": "Series B"
+     }
+    },
+    {
+     "name": "John Locke",
+     "title": "Partner",
+     "firm": "Accel",
+     "country": "United States",
+     "region": null,
+     "city": "San Francisco",
+     "email": null,
+     "email_masked": "••••••@accel.com",
+     "website": "http://www.accel.com",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/5969.jpg",
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$15M to $70M",
+      "stage": "Series B · Series A · Seed"
+     }
+    },
+    {
+     "name": "Matt Weigand",
+     "title": "Partner",
+     "firm": "Accel",
+     "country": "United States",
+     "region": null,
+     "city": "San Francisco",
+     "email": null,
+     "email_masked": "••••••@accel.com",
+     "website": "http://www.accel.com",
+     "photo_url": "https://qzhstjaakmvcmnmrdvbi.supabase.co/storage/v1/object/public/investor-photos/f00f70bb-d3a3-4446-a91d-bf002c7cac13.jpg",
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$15M to $70M",
+      "stage": "Series B"
+     }
+    },
+    {
+     "name": "Ariel Sterman",
+     "title": "Partner",
+     "firm": "Bessemer Venture Partners",
+     "country": "Israel",
+     "region": null,
+     "city": null,
+     "email": null,
+     "email_masked": "••••••@bvp.com",
+     "website": "http://www.bvp.com",
+     "photo_url": "https://media.licdn.com/dms/image/v2/C4D03AQGDmaPu5rO1sQ/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1652346783568?e=1778716800&v=beta&t=R5oOOqT8oKYb6va0Fd25cAKgNQVf3sskcH5-L54xmYM",
+     "logo_url": null,
+     "extra": {
+      "kind": "Tier 1 VC",
+      "check": "$1M to $250M",
+      "stage": "Series B · Series A · Seed"
+     }
+    }
+   ]
+  }
+ ]
+}

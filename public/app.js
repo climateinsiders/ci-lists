@@ -42,6 +42,13 @@
     } catch (e) {}
   }
   if (!/^\/(thanks|welcome)/.test(location.pathname)) trackEv('view');
+  // Which list gets clicked from the hubs (home doors, region/sector/stage tiles, chips, the stage ladder).
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a.tile, a.chip, a.stagestep, a.rg, a.door');
+    if (!a) return;
+    var to = (a.getAttribute('href') || '').replace(/^https?:\/\/[^/]+/, '').split(/[?#]/)[0].split('/')[1] || '';
+    if (to) trackEv(a.classList.contains('door') ? 'hub_click' : 'list_click', to);
+  }, true);
   document.addEventListener('toggle', function (e) { if (e.target.tagName === 'DETAILS' && e.target.open && e.target.closest('.faq')) trackEv('faq_open'); }, true);
 
   var toast = document.getElementById('toast');

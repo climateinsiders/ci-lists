@@ -2,7 +2,7 @@
 import { mkdir, writeFile, readFile, cp, rm } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { page, allPage, thanksPage, welcomePage, setNav, setSectors, setBuyers, homePage, regionsPage, sectorsPage, bundlesPage, allSectorsPage } from './render.mjs';
+import { page, allPage, thanksPage, welcomePage, setNav, setSectors, setStages, setBuyers, homePage, regionsPage, sectorsPage, stagesPage, bundlesPage, allSectorsPage } from './render.mjs';
 import { pickSample, sampleStats } from '../api/_pick.js';
 import { termsPage } from './terms.mjs';
 import { dashboardPage } from './dashboard.mjs';
@@ -26,10 +26,16 @@ async function sb(pathq) {
 let sectorBundle = null;
 async function loadSectorData() {
   const f = path.join(root, 'data', 'sectors.json');
-  if (!existsSync(f)) return [];
-  const d = JSON.parse(await readFile(f, 'utf8'));
-  sectorBundle = d.bundle || null;
-  return d.lists;
+  const lists = [];
+  if (existsSync(f)) {
+    const d = JSON.parse(await readFile(f, 'utf8'));
+    sectorBundle = d.bundle || null;
+    lists.push(...d.lists);
+  }
+  // Stage lists (data/stages.json, docs/stage-lists.md): same shape as the sector lists, kind 'stage'.
+  const g = path.join(root, 'data', 'stages.json');
+  if (existsSync(g)) lists.push(...JSON.parse(await readFile(g, 'utf8')).lists.map((l) => ({ ...l, kind: 'stage' })));
+  return lists;
 }
 
 async function loadLists() {
@@ -45,7 +51,7 @@ async function loadLists() {
   const lists = await sb('paid_lists?active=eq.true&order=sort_order.asc');
   for (const l of lists) {
     const sd = sectorBySlug.get(l.slug);
-    if (sd) Object.assign(l, { kind: 'sector', sector: sd.sector, icon: sd.icon, keyword: sd.keyword, topic: sd.topic, short_name: l.short_name || sd.short_name, value_points: l.value_points?.length ? l.value_points : sd.value_points });
+    if (sd) Object.assign(l, { kind: sd.kind === 'stage' ? 'stage' : 'sector', sector: sd.sector, icon: sd.icon, keyword: sd.keyword, topic: sd.topic, short_name: l.short_name || sd.short_name, value_points: l.value_points?.length ? l.value_points : sd.value_points });
     const [stats] = await sb(`rpc/paid_list_stats?slug=${l.slug}`).catch(() => [null]);
     l.stats = stats || (await computeStats(l.slug));
     if (sd) l.stats = { ...sd.stats, ...l.stats, verified: sd.stats.verified }, l.pool = sd.pool; // verified status and the database total are not in paid_list_entries
@@ -115,10 +121,12 @@ async function countBuyers() {
 async function main() {
   const all = decorate(await loadLists());
   setBuyers(await countBuyers());
-  const lists = all.filter((l) => l.kind !== 'sector');
+  const lists = all.filter((l) => l.kind !== 'sector' && l.kind !== 'stage');
   const sectors = all.filter((l) => l.kind === 'sector');
+  const stages = all.filter((l) => l.kind === 'stage');
   setNav(lists);
   setSectors(sectors, sectorBundle);
+  setStages(stages);
   await rm(dist, { recursive: true, force: true });
   await mkdir(dist, { recursive: true });
   await cp(path.join(root, 'public'), dist, { recursive: true });
@@ -134,6 +142,14 @@ async function main() {
   for (const l of sectors) {
     await mkdir(path.join(dist, l.slug), { recursive: true });
     await writeFile(path.join(dist, l.slug, 'index.html'), page(sectors, l.slug));
+  }
+  for (const l of stages) {
+    await mkdir(path.join(dist, l.slug), { recursive: true });
+    await writeFile(path.join(dist, l.slug, 'index.html'), page(stages, l.slug));
+  }
+  if (stages.length) {
+    await mkdir(path.join(dist, 'stages'), { recursive: true });
+    await writeFile(path.join(dist, 'stages', 'index.html'), stagesPage());
   }
   if (sectors.length) {
     await mkdir(path.join(dist, 'sectors'), { recursive: true });
@@ -158,13 +174,13 @@ async function main() {
   await writeFile(path.join(dist, 'dashboard', 'index.html'), dashboardPage());
   await writeFile(
     path.join(dist, 'sitemap.xml'),
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'regions', 'bundles', 'all', ...(sectors.length ? ['sectors', 'all-sectors'] : []), ...lists.map((l) => l.slug), ...sectors.map((l) => l.slug), 'terms']
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'regions', 'bundles', 'all', ...(sectors.length ? ['sectors', 'all-sectors'] : []), ...(stages.length ? ['stages'] : []), ...lists.map((l) => l.slug), ...sectors.map((l) => l.slug), ...stages.map((l) => l.slug), 'terms']
       .map((p) => `  <url><loc>https://lists.climateinsiders.com/${p}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>`)
       .join('\n')}\n</urlset>\n`,
   );
   await writeFile(path.join(dist, 'robots.txt'), 'User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /dashboard\nSitemap: https://lists.climateinsiders.com/sitemap.xml\n');
   if (!existsSync(path.join(dist, 'og.png'))) console.warn('No og.png in public/, social previews will be blank');
-  console.log(`Built ${lists.length + sectors.length + 2} pages into dist/ (${sectors.length} sector lists)`);
+  console.log(`Built ${lists.length + sectors.length + stages.length + 2} pages into dist/ (${sectors.length} sector lists, ${stages.length} stage lists)`);
 }
 
 main().catch((e) => {

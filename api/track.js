@@ -1,10 +1,11 @@
 import { insertRow, readJson } from './_lib.js';
 
 // POST /api/track  { event, path, slug?, utm_source?, utm_campaign?, utm_content?, ref?, device?, v? }
-// First-party funnel events for the lists site: page view, sheet preview opened, FAQ opened, checkout started.
+// First-party funnel events for the lists site: page view, sheet preview opened, FAQ opened, checkout started,
+// list_click (a list tile, chip or stage step clicked; slug = the list clicked) and hub_click (a home door; slug = the hub).
 // No personal data: `v` is a random id the browser keeps in localStorage, `ref` is reduced to its hostname.
 // Read it with the site_funnel_daily view. Always answers 204 so a tracking problem never shows to a buyer.
-const EVENTS = new Set(['view', 'sheet_open', 'faq_open', 'checkout_start']);
+const EVENTS = new Set(['view', 'sheet_open', 'faq_open', 'checkout_start', 'list_click', 'hub_click']);
 const clip = (v, max) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : null);
 const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|linkedinbot/i;
 

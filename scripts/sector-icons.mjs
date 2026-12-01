@@ -3,6 +3,17 @@ const wrap = (inner) =>
   `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
 
 export const SECTOR_ICONS = {
+  // ---- stage lists (data/stages.json): a plant that grows, then a rocket ----
+  // seed in the soil with one first shoot
+  preseed: wrap(`<path d="M8 50h48"/><ellipse cx="32" cy="50" rx="7" ry="4"/><path d="M32 46V34"/><path d="M32 36c0-6 5-10 11-10 0 6-5 10-11 10z"/>`),
+  // sprout with two leaves
+  seed: wrap(`<path d="M8 54h48"/><path d="M32 54V26"/><path d="M32 36c-10 0-16-6-16-14 9 0 16 5 16 14z"/><path d="M32 30c0-9 7-15 16-15 0 9-7 15-16 15z"/>`),
+  // young tree
+  'series-a': wrap(`<path d="M8 56h48"/><path d="M32 56V34"/><circle cx="32" cy="24" r="14"/><path d="M32 40l-7-6M32 44l7-6"/>`),
+  // full tree, two crowns
+  'series-b': wrap(`<path d="M6 56h52"/><path d="M32 56V36"/><path d="M32 8c11 0 18 8 18 17 0 8-7 13-18 13S14 33 14 25c0-9 7-17 18-17z"/><path d="M32 46l-8-6M32 50l8-7"/><path d="M50 56V44"/><circle cx="50" cy="38" r="7"/>`),
+  // rocket on a rising curve
+  growth: wrap(`<path d="M8 56c18 0 32-8 40-30"/><path d="M40 10c8-2 14-2 14-2s0 6-2 14L40 34l-10-10z"/><path d="M30 24l-8 2-4 6 10 2M40 34l-2 8-6 4-2-10"/><circle cx="44" cy="20" r="2.4"/>`),
   // chip with a spark
   ai: wrap(`<rect x="16" y="16" width="32" height="32" rx="5"/><path d="M26 6v10M38 6v10M26 48v10M38 48v10M6 26h10M6 38h10M48 26h10M48 38h10"/><path d="M32 24l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z"/>`),
   // coin + rising arrow
