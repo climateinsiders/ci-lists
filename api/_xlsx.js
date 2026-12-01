@@ -313,6 +313,9 @@ export function xlsxFilename(list) {
 export function toXlsx(entries, list, { name, date = new Date() } = {}) {
   const st = new Styles();
   const sectorList = isSectorSlug(list.slug); // people rows with stage + cheque size, never a fund directory
+  // context columns the stage, angel and impact lists carry (only the ones this list actually has)
+  const CONTEXT = [['kind', 'Investor type', 18], ['Network', 'Network', 22], ['About', 'About the investor', 46], ['Portfolio highlights', 'Portfolio highlights', 30], ['How to approach', 'How to approach', 46]];
+  const ctxCols = sectorList ? CONTEXT.filter(([k]) => entries.some((e) => e.extra && String(e.extra[k] ?? '').trim())) : [];
   const isFunds = !sectorList && entries.some((e) => e.extra && (e.extra.stage || e.extra.sector));
   const listTab = String(list.short_name || list.name || 'List').replace(/[\\/?*[\]:]/g, '').slice(0, 28);
   const sheetName = isFunds ? 'Funds' : listTab;
@@ -358,7 +361,7 @@ export function toXlsx(entries, list, { name, date = new Date() } = {}) {
         { h: 'City', w: 16 },
         { h: 'Country', w: 16 },
         { h: 'Website', w: 24 },
-        ...(sectorList ? [{ h: 'Stage', w: 24 }, { h: 'Cheque size', w: 18, center: true }] : []),
+        ...(sectorList ? [{ h: 'Stage', w: 24 }, { h: 'Cheque size', w: 18, center: true }, ...ctxCols.map(([, h, w]) => ({ h, w }))] : []),
         { h: 'Status', w: 17, center: true },
         { h: 'Last touch', w: 13, center: true },
         { h: 'Notes', w: 40 },
@@ -432,6 +435,7 @@ export function toXlsx(entries, list, { name, date = new Date() } = {}) {
       if (sectorList) {
         sh.set(10, r, clean(e.extra?.stage), cell(i));
         sh.set(11, r, clean(e.extra?.check), cell(i, { h: 'center' }));
+        ctxCols.forEach(([k], j) => sh.set(12 + j, r, clean(e.extra?.[k]), cell(i, { font: { color: C.ink2 } })));
       }
     }
     sh.set(statusCol, r, 'To contact', cell(i, { h: 'center', font: { size: 9 } }));

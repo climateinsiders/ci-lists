@@ -3,6 +3,10 @@ const wrap = (inner) =>
   `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
 
 export const SECTOR_ICONS = {
+  // impact: a heart held in an open hand
+  impact: wrap(`<path d="M8 44c6 0 10 2 14 6h14c3 0 4-4 1-5l-9-2"/><path d="M8 40v14"/><path d="M36 48l14-8c3-2 6 1 4 4l-14 12H22"/><path d="M38 30c-5-4-12-8-12-14 0-4 3-6 6-6 3 0 5 2 6 4 1-2 3-4 6-4 3 0 6 2 6 6 0 6-7 10-12 14z"/>`),
+  // angels: a person with a small pair of wings
+  angels: wrap(`<circle cx="32" cy="18" r="7"/><path d="M20 54c0-10 5-18 12-18s12 8 12 18"/><path d="M20 38c-8-2-12-8-12-14 6 0 10 3 13 8"/><path d="M44 38c8-2 12-8 12-14-6 0-10 3-13 8"/><path d="M26 8c2-3 10-3 12 0"/>`),
   // ---- stage lists (data/stages.json): a plant that grows, then a rocket ----
   // seed in the soil with one first shoot
   preseed: wrap(`<path d="M8 50h48"/><ellipse cx="32" cy="50" rx="7" ry="4"/><path d="M32 46V34"/><path d="M32 36c0-6 5-10 11-10 0 6-5 10-11 10z"/>`),
@@ -56,6 +60,8 @@ export const SECTOR_ICONS = {
 
 // [wash, ink]
 export const SECTOR_TONES = {
+  'impact-500': ['#fbe3d9', '#b4441c'],
+  'angels-500': ['#fff1c2', '#8a6100'],
   'ai-500': ['#e6e0f2', '#4c3a8a'],
   'fintech-500': ['#dbe8f5', '#1f5a9c'],
   'climate-500': ['#d8efe0', '#1b7a4a'],
