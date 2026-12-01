@@ -53,7 +53,9 @@ In two days I'll send you the email I'd write if I were raising tomorrow.
 
 Yoann${!bundle && !sectorBundle && !upsell && amountCents > 0 && sessionId ? `
 
-ps. most rounds end up pulling money from more than one country, so one list is rarely the whole story. Everything else I have is on your order page, at a price that only shows up there, for the next 24 hours: ${siteUrl()}/thanks?session_id=${sessionId}` : ''}${footer(token)}`;
+ps. most rounds end up pulling money from more than one country, so one list is rarely the whole story. Everything else I have is on your order page, at a price that only shows up there, for the next 24 hours: ${siteUrl()}/thanks?session_id=${sessionId}` : ''}${amountCents > 0 && token ? `
+
+Your invoice, if you need one for your books: ${siteUrl()}/api/invoice?t=${token}` : ''}${footer(token)}`;
   return { subject, text };
 }
 
